@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Factores culturales y siniestralidad vial</title>
+  <meta name="description" content="Investigación sobre cómo la imprudencia, la falta de conciencia y la normalización del incumplimiento de las normas de tránsito marcan la vida diaria en las calles de El Salvador." />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     PORTADA — VIDEO A PANTALLA COMPLETA
+════════════════════════════════════════════ -->
+<section id="portada" class="video-hero">
+  <video
+    class="video-hero__video"
+    src="assets/video portada.mp4"
+    autoplay
+    muted
+    loop
+    playsinline
+    disablepictureinpicture
+    preload="auto"
+    aria-hidden="true"
+  ></video>
+
+  <div class="video-hero__overlay" aria-hidden="true"></div>
+
+  <div class="video-hero__content">
+    <h1 class="video-hero__title">¿Por qué<br>ocurren<br>accidentes viales?</h1>
+    <p class="video-hero__byline">Una investigación sobre los factores culturales de la siniestralidad vial</p>
+  </div>
+
+  <a href="#hero" class="video-hero__scroll">
+    <span class="video-hero__scroll-text">Desliza para continuar</span>
+    <svg class="video-hero__scroll-arrow" viewBox="0 0 24 12" fill="none" aria-hidden="true">
+      <path d="M2 2l10 8 10-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<header class="navbar navbar--hidden" id="navbar">
+  <div class="navbar__inner">
+
+    <!-- Logo -->
+    <a href="#portada" class="navbar__logo">
+      <svg class="navbar__logo-icon" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo">
+        <!-- Cono de tráfico -->
+        <polygon points="20,2 34,38 6,38" fill="#111" />
+        <rect x="4" y="38" width="32" height="4" rx="2" fill="#111" />
+        <rect x="10" y="18" width="20" height="4" rx="2" fill="white" opacity=".7" />
+        <rect x="13" y="28" width="14" height="3" rx="1.5" fill="white" opacity=".5" />
+      </svg>
+      <span class="navbar__logo-text">Factores culturales y siniestralidad vial</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="navbar__nav" aria-label="Navegación principal">
+
+      <!-- Capítulos -->
+      <div class="nav-item">
+        <a href="#capitulos" class="nav-item__link">
+          Capítulos
+          <svg class="nav-item__arrow" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="#capitulo1" class="dropdown__link" role="menuitem">Capítulo 1</a>
+          <a href="capitulo2.html" class="dropdown__link" role="menuitem">Capítulo 2</a>
+          <a href="capitulo3.html" class="dropdown__link" role="menuitem">Capítulo 3</a>
+        </div>
+      </div>
+
+      <!-- Hallazgos -->
+      <div class="nav-item">
+        <a href="#hallazgos" class="nav-item__link">
+          Hallazgos
+          <svg class="nav-item__arrow" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="#hallazgos" class="dropdown__link" role="menuitem">Conclusiones</a>
+          <a href="#hallazgos" class="dropdown__link" role="menuitem">Recomendaciones</a>
+        </div>
+      </div>
+
+      <!-- Investigadores -->
+      <div class="nav-item">
+        <a href="#investigadores" class="nav-item__link">
+          Investigadores
+          <svg class="nav-item__arrow" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="#investigadores" class="dropdown__link" role="menuitem">Sobre nosotros</a>
+        </div>
+      </div>
+
+      <div class="navbar__separator" aria-hidden="true"></div>
+
+      <div class="nav-item">
+        <a href="videos.html" target="_blank" rel="noopener" class="nav-item__link">Videos</a>
+      </div>
+
+      <div class="nav-item">
+        <a href="#podcast" class="nav-item__link">Pódcast</a>
+      </div>
+
+      <div class="nav-item">
+        <a href="#grafos" class="nav-item__link nav-item__link--highlight">
+          Redes
+          <svg class="nav-item__arrow" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="#grafo-red" class="dropdown__link" role="menuitem">Red de factores</a>
+          <a href="#grafo-victimas" class="dropdown__link" role="menuitem">Red de víctimas</a>
+          <a href="#grafo-lugar" class="dropdown__link" role="menuitem">Lugar – Fallecidos</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Search -->
+    <button class="navbar__search" aria-label="Buscar">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- Hamburger -->
+    <button class="navbar__hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Dashed border -->
+<div class="navbar-dashed navbar-dashed--hidden" aria-hidden="true"></div>
+
+<!-- Mobile menu -->
+<nav class="navbar__mobile-menu" aria-label="Menú móvil">
+  <a href="#portada" class="mobile-nav-link">Inicio</a>
+  <div>
+    <a href="#capitulos" class="mobile-nav-link">Capítulos</a>
+    <div class="mobile-nav-sub">
+      <a href="#capitulo1">Capítulo 1</a>
+      <a href="capitulo2.html">Capítulo 2</a>
+      <a href="capitulo3.html">Capítulo 3</a>
+    </div>
+  </div>
+  <div>
+    <a href="#hallazgos" class="mobile-nav-link">Hallazgos</a>
+    <div class="mobile-nav-sub">
+      <a href="#hallazgos">Conclusiones</a>
+      <a href="#hallazgos">Recomendaciones</a>
+    </div>
+  </div>
+  <div>
+    <a href="#investigadores" class="mobile-nav-link">Investigadores</a>
+    <div class="mobile-nav-sub">
+      <a href="#investigadores">Sobre nosotros</a>
+    </div>
+  </div>
+  <a href="videos.html" target="_blank" rel="noopener" class="mobile-nav-link">Videos</a>
+  <a href="#podcast" class="mobile-nav-link">Pódcast</a>
+  <div>
+    <a href="#grafos" class="mobile-nav-link mobile-nav-link--highlight">Redes interactivas</a>
+    <div class="mobile-nav-sub">
+      <a href="#grafo-red">Red de factores</a>
+      <a href="#grafo-victimas">Red de víctimas</a>
+      <a href="#grafo-lugar">Lugar – Fallecidos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section id="hero" class="hero">
+
+  <!-- Contenido textual -->
+  <div class="hero__content container">
+    <h2 class="hero__title">Factores culturales de la siniestralidad vial</h2>
+    <p class="hero__description">
+      Con más de 1,200 muertes en un solo año (2023), la siniestralidad vial en El Salvador
+      dejó de ser un hecho aislado. Esta investigación examina cómo la imprudencia, la falta
+      de conciencia y la normalización del incumplimiento de las normas de tránsito terminan
+      marcando la vida diaria en las calles.
+    </p>
+    <a href="#capitulos" class="hero__cta">
+      Conoce más
+      <svg class="hero__cta-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M8 7l5 3-5 3V7z" fill="currentColor"/>
+      </svg>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CAPÍTULOS PUBLICADOS
+════════════════════════════════════════════ -->
+<section id="capitulos" class="capitulos">
+  <div class="container">
+    <h2 class="section-title">Capítulos publicados</h2>
+    <div class="capitulos__grid">
+
+      <!-- Capítulo 1 -->
+      <div class="capitulo-card">
+        <div class="capitulo-card__icon capitulo-card__icon--green">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Personas icono -->
+            <circle cx="14" cy="13" r="6" fill="white"/>
+            <path d="M4 32c0-6 4-10 10-10s10 4 10 10" fill="white"/>
+            <circle cx="30" cy="13" r="6" fill="white" opacity=".7"/>
+            <path d="M20 32c0-6 4-10 10-10s10 4 10 10" fill="white" opacity=".7"/>
+          </svg>
+        </div>
+        <p class="capitulo-card__label">Capítulo 1</p>
+        <a href="#capitulo1" class="capitulo-card__link">Lee al respecto</a>
+      </div>
+
+      <!-- Capítulo 2 -->
+      <div class="capitulo-card">
+        <div class="capitulo-card__icon capitulo-card__icon--yellow">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Carros chocando -->
+            <rect x="4"  y="16" width="16" height="12" rx="3" fill="white"/>
+            <rect x="24" y="16" width="16" height="12" rx="3" fill="white" opacity=".8"/>
+            <line x1="20" y1="22" x2="24" y2="22" stroke="white" stroke-width="2"/>
+            <path d="M18 20l4 4-4 4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M26 20l-4 4 4 4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="capitulo-card__label">Capítulo 2</p>
+        <a href="capitulo2.html" class="capitulo-card__link">Lee al respecto</a>
+      </div>
+
+      <!-- Capítulo 3 -->
+      <div class="capitulo-card">
+        <div class="capitulo-card__icon capitulo-card__icon--pink">
+          <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Señal de advertencia -->
+            <path d="M22 6L38 34H6L22 6z" fill="white" opacity=".9"/>
+            <rect x="20" y="16" width="4" height="10" rx="2" fill="#C8215A"/>
+            <circle cx="22" cy="30" r="2.5" fill="#C8215A"/>
+          </svg>
+        </div>
+        <p class="capitulo-card__label">Capítulo 3</p>
+        <a href="capitulo3.html" class="capitulo-card__link">Lee al respecto</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ¿QUÉ ES CULTURA?
+════════════════════════════════════════════ -->
+<section id="cultura" class="editorial editorial--yellow section-pad">
+  <div class="container">
+    <h2 class="editorial__question">¿Qué es cultura?</h2>
+    <p class="editorial__subtitle">Cómo la definimos nosotros</p>
+    <p class="editorial__body">
+      Según Clifford Geertz (1973), la cultura es un sistema de símbolos creados, compartidos,
+      convencionales y aprendidos por el ser humano, a través de los cuales las personas dan
+      significado a su propia existencia. Estos sistemas simbólicos proporcionan un marco
+      significativo que permite a los individuos orientarse en sus relaciones con los demás,
+      con el mundo que los rodea y consigo mismos. En el contexto vial, la cultura se manifiesta
+      en comportamientos cotidianos: cómo se respetan (o no) las señales, cómo se percibe el
+      riesgo y cómo se normalizan las infracciones.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ¿QUÉ ES SINIESTRALIDAD VIAL?
+════════════════════════════════════════════ -->
+<section id="siniestralidad" class="editorial editorial--pink section-pad">
+  <div class="container">
+    <h2 class="editorial__question">¿Qué es siniestralidad vial?</h2>
+    <p class="editorial__subtitle">Cómo la definimos nosotros</p>
+    <p class="editorial__body">
+      Según la Comisión Económica para Europa de las Naciones Unidas (UNECE), son fenómenos
+      en vías públicas con vehículos en movimiento que causan muertos o heridos. Es un grave
+      problema porque, según la OMS (Organización Mundial de la Salud), mueren 1.19 millones
+      de personas al año y entre 20 y 25 millones sufren lesiones no fatales, generando costos
+      sociales y económicos. Esta investigación aborda el problema desde la cultura vial:
+      conductas, hábitos y percepciones que influyen en el riesgo de accidentes.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ESTADÍSTICAS — EL SALVADOR
+════════════════════════════════════════════ -->
+<section id="estadisticas" class="stats section-pad">
+  <div class="container">
+    <h2 class="stats__title">Siniestralidad vial en El Salvador</h2>
+    <p class="stats__intro">
+      Según el Observatorio Nacional de Seguridad Vial, en el período del 1 de enero al 8 de
+      junio de 2026 se reportaron 10,245 siniestros viales, 6,975 lesionados y 651 fallecidos.
+      En el mismo período de 2025, se registraron 9,007 siniestros, 5,675 lesionados y 522
+      fallecidos, lo que evidencia un aumento reciente de la problemática.
+    </p>
+
+    <!-- Tarjetas resumen -->
+    <div class="stats__cards">
+      <div class="stat-card">
+        <span class="stat-card__icon">🚗</span>
+        <span class="stat-card__label">Siniestros Viales</span>
+        <span class="stat-card__number" data-count="10397">10,397</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__icon">🏥</span>
+        <span class="stat-card__label">Lesionados</span>
+        <span class="stat-card__number" data-count="7073">7,073</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__icon">⚠️</span>
+        <span class="stat-card__label">Fallecidos</span>
+        <span class="stat-card__number" data-count="658">658</span>
+      </div>
+    </div>
+
+    <!-- Tabla comparativa -->
+    <div class="stats__table-wrapper">
+      <table class="stats__table" aria-label="Comparativo de siniestralidad vial 2025-2026">
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th>2025</th>
+            <th>Prom. Diario 2025</th>
+            <th>2026</th>
+            <th>Prom. Diario 2026</th>
+            <th>Variación</th>
+            <th>Variación %</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Siniestros Viales</td>
+            <td>9,168</td>
+            <td>57</td>
+            <td>10,397</td>
+            <td>64</td>
+            <td>1,229</td>
+            <td>13%</td>
+          </tr>
+          <tr>
+            <td>Lesionados</td>
+            <td>5,759</td>
+            <td>36</td>
+            <td>7,073</td>
+            <td>44</td>
+            <td>1,314</td>
+            <td>23%</td>
+          </tr>
+          <tr>
+            <td>Fallecidos</td>
+            <td>531</td>
+            <td>3</td>
+            <td>658</td>
+            <td>4</td>
+            <td>127</td>
+            <td>24%</td>
+          </tr>
+          <tr>
+            <td>Detenidos por Conducción Peligrosa</td>
+            <td>904</td>
+            <td>6</td>
+            <td>1,028</td>
+            <td>6</td>
+            <td>124</td>
+            <td>14%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="stats__source">Fuente: Observatorio Nacional de Seguridad Vial — Policía Nacional Civil · Período: 01 enero – 08 junio 2026</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     NEWSLETTER
+════════════════════════════════════════════ -->
+<section id="newsletter" class="newsletter">
+  <div class="container">
+    <h2 class="newsletter__title">Suscríbete a nuestro newspaper</h2>
+    <p class="newsletter__subtitle">Recibe las últimas actualizaciones de la investigación</p>
+
+    <form class="newsletter__form" onsubmit="return false;">
+      <input
+        type="email"
+        class="newsletter__input"
+        placeholder="Tu correo electrónico"
+        aria-label="Correo electrónico"
+      />
+      <button type="submit" class="newsletter__btn">Suscribirme</button>
+    </form>
+
+    <p class="newsletter__social-title">Síguenos en redes sociales</p>
+    <div class="newsletter__social-icons">
+      <!-- Facebook -->
+      <a href="#" class="social-icon" aria-label="Facebook" rel="noopener">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="17" stroke="white" stroke-width="1.5"/>
+          <path d="M20.5 12h-2a1 1 0 0 0-1 1v2h3l-.5 3h-2.5v8h-3v-8H13v-3h1.5v-2a4 4 0 0 1 4-4h2v3z" fill="white"/>
+        </svg>
+      </a>
+      <!-- Instagram -->
+      <a href="#" class="social-icon" aria-label="Instagram" rel="noopener">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="17" stroke="white" stroke-width="1.5"/>
+          <rect x="10" y="10" width="16" height="16" rx="4" stroke="white" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="4" stroke="white" stroke-width="1.5"/>
+          <circle cx="23" cy="13" r="1.2" fill="white"/>
+        </svg>
+      </a>
+      <!-- X / Twitter -->
+      <a href="#" class="social-icon" aria-label="X (Twitter)" rel="noopener">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="17" stroke="white" stroke-width="1.5"/>
+          <path d="M11 11l5.5 7.5L11 25h2.5l4-5 4 5H26l-6-8 5.5-6H23l-3.8 4.5L15.5 11H11z" fill="white"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CAPÍTULO 1 — ACTORES Y ENTORNO VIAL
+════════════════════════════════════════════ -->
+<section id="capitulo1" class="chapter">
+  <!-- Hero foto -->
+  <div class="chapter__hero">
+    <img
+      src="assets/cap1foto1.jpg"
+      alt="Un hombre y una mujer con bastón guía cruzan una calle por un paso peatonal en San Salvador, mientras un vehículo espera en el carril."
+      class="chapter__hero-img"
+    >
+  </div>
+
+  <!-- Contenido -->
+  <div class="container chapter__content">
+    <h2 class="chapter__title">Actores y entorno vial</h2>
+    <div class="chapter__body">
+      <p class="chapter__lede">
+        En El Salvador, compartir la vía significa convivir diariamente con más de dos millones
+        de vehículos. Automóviles, motocicletas, autobuses, camiones y rastras convergen en
+        calles y carreteras donde también transitan peatones, ciclistas y agentes de tránsito.
+        Cada desplazamiento supone una interacción constante entre actores que toman decisiones,
+        obedecen —o incumplen— normas y se enfrentan a las condiciones de la infraestructura.
+      </p>
+
+      <p>
+        El parque vehicular salvadoreño alcanzó los 2,022,324 vehículos al cierre de 2025. Esta
+        cifra ubica al país con la tercera tasa de carga vehicular más alta de Centroamérica, al
+        registrar aproximadamente 255 vehículos por cada mil habitantes (Diario El Mundo, 2026).
+      </p>
+
+      <p>
+        En términos generales, la siniestralidad vial suele explicarse a partir de factores como
+        el exceso de velocidad, el incumplimiento de las normas de tránsito, el consumo de
+        alcohol o drogas, el mal estado de las vías y la deficiente señalización (Organización
+        Mundial de la Salud (OMS), 2018). Sin embargo, aunque estos factores resultan
+        importantes, no siempre permiten comprender por completo las dinámicas que intervienen en
+        la ocurrencia de los siniestros viales, especialmente cuando se trata de contextos
+        urbanos donde también influyen tanto la forma de pensar, actuar y relacionarse dentro del
+        espacio vial.
+      </p>
+
+      <p>
+        Conductores, motociclistas, peatones, pasajeros del transporte público y autoridades de
+        tránsito participan diariamente en un sistema donde el comportamiento individual, las
+        normas de circulación y las condiciones de la infraestructura se interactúan
+        constantemente. Desde esta perspectiva, la siniestralidad vial trasciende la idea del
+        accidente como un hecho fortuito y pasa a representar el resultado de esa interacción
+        continua. Por ello, antes de analizar las causas específicas de los siniestros, resulta
+        necesario identificar quiénes intervienen en las carreteras, caminos y aceras y cuáles
+        son las condiciones en las que desarrollan sus desplazamientos.
+      </p>
+
+      <figure class="chapter__figure">
+        <img
+          src="assets/cap1foto2.jpg"
+          alt="Pasajeros abordan un autobús de transporte público en San Salvador."
+          loading="lazy"
+        >
+      </figure>
+
+      <div class="chapter-question chapter-question--pink">
+        <h3 class="chapter-question__title">¿Quiénes ocupan realmente el espacio vial?</h3>
+        <p>
+          Las vías salvadoreñas constituyen un espacio compartido donde confluyen actores con
+          distintos niveles de vulnerabilidad y responsabilidad. Mientras los peatones utilizan
+          aceras y pasos peatonales para desplazarse, conductores y motociclistas circulan sobre
+          una infraestructura diseñada para el tránsito motorizado. A ellos se suman los pasajeros
+          del transporte público, quienes alternan constantemente entre su condición de peatones y
+          usuarios de vehículos colectivos.
+        </p>
+
+        <p>
+          Para conocer cómo se interpreta la siniestralidad vial desde la experiencia cotidiana,
+          esta investigación analizó las respuestas obtenidas en entrevistas semiestructuradas
+          realizadas a conductores de vehículos particulares del Área Metropolitana de San
+          Salvador. El análisis permitió identificar, entre otras cosas, qué actores aparecen con
+          mayor frecuencia en el discurso y cuáles ocupan un lugar secundario dentro de esas
+          percepciones.
+        </p>
+
+        <p>
+          A pesar de su presencia cotidiana en la movilidad urbana, los usuarios del transporte
+          público ocuparon un lugar menos visible en las respuestas obtenidas durante las
+          entrevistas. El análisis cualitativo muestra que las referencias al transporte público
+          fueron considerablemente menores que las menciones a carros y motocicletas, lo que
+          sugiere que este grupo suele quedar relegado dentro de las percepciones sobre la
+          siniestralidad vial.
+        </p>
+      </div>
+
+      <!-- ─── Gráfico de menciones (Flourish) ─── -->
+      <div class="chapter__figure">
+        <div class="grafo-card" id="grafo-menciones">
+          <div class="grafo-card__header">
+            <div class="grafo-card__avatar" style="background:rgba(255,107,53,.12);">
+              <svg width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <rect x="4" y="28" width="6" height="12" rx="2" fill="#FF6B35"/>
+                <rect x="14" y="18" width="6" height="22" rx="2" fill="#FF6B35" opacity=".8"/>
+                <rect x="24" y="10" width="6" height="30" rx="2" fill="#FF6B35" opacity=".9"/>
+                <rect x="34" y="22" width="6" height="18" rx="2" fill="#FF6B35" opacity=".7"/>
+              </svg>
+            </div>
+            <div class="grafo-card__meta">
+              <div class="grafo-card__org">Gráfico de menciones — Flourish</div>
+              <div class="grafo-card__subtitle">Frecuencia de actores viales mencionados en las entrevistas</div>
+            </div>
+            <a href="https://public.flourish.studio/visualisation/29563547/" class="grafo-card__expand" target="_blank" rel="noopener">
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+                <path d="M2 9L9 2M9 2H4M9 2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Ver en Flourish
+            </a>
+          </div>
+
+          <div class="grafo-card__body">
+            Comparación de cuántas veces cada actor vial —carros, motocicletas, transporte
+            público, entre otros— fue mencionado por las personas entrevistadas al describir la
+            siniestralidad vial.
+          </div>
+
+          <div class="grafo-card__graph-wrapper grafo-card__graph-wrapper--iframe">
+            <iframe
+              src="https://flo.uri.sh/visualisation/29563547/embed"
+              title="Gráfico de menciones · Flourish"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="grafo-card__footer">
+            <div class="grafo-card__stats">
+              <span class="grafo-card__stat" style="color:rgba(255,255,255,.25);">Flourish Studio</span>
+            </div>
+            <a href="https://public.flourish.studio/visualisation/29563547/" class="grafo-card__fullscreen" target="_blank" rel="noopener">
+              Abrir en Flourish →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        A diferencia de las referencias a carros y motocicletas, el transporte público ocupó un
+        lugar reducido dentro del discurso de las personas entrevistadas. Aunque las menciones
+        fueron escasas, estas se concentraron en torno a dos ideas: la necesidad de mejorar la
+        calidad del servicio prestado por autobuses y coasters, y la conveniencia de promover una
+        migración desde el vehículo particular hacia el transporte público como alternativa de
+        movilidad.
+      </p>
+
+      <p>
+        De todas las personas entrevistadas, solamente una se definió simultáneamente como
+        conductora de vehículo particular y usuaria del transporte público. El resto construyó su
+        relato principalmente desde su experiencia como dueño y usuario de un vehículo privado, lo
+        que sugiere que la condición de conductor predominó sobre otras formas de movilidad al
+        momento de interpretar la siniestralidad vial.
+      </p>
+
+      <p>
+        El transporte público forma parte de la experiencia cotidiana de movilidad de miles de
+        salvadoreños, pero ocupa un lugar secundario dentro del discurso de los conductores
+        entrevistados. Esta diferencia evidencia que la forma en que las personas experimentan el
+        espacio vial influye también en los actores que consideran relevantes al explicar la
+        siniestralidad, incluso cuando todos comparten un mismo entorno de movilidad.
+      </p>
+
+      <div class="chapter-question chapter-question--green">
+        <h3 class="chapter-question__title">¿Cómo son representados los actores del espacio vial?</h3>
+        <p>
+          Si el primer hallazgo permitió identificar qué actores aparecen con mayor frecuencia en
+          el discurso de los conductores entrevistados, el siguiente paso consiste en observar cómo
+          son caracterizados. Más allá de señalar quién participa en la siniestralidad vial, las
+          entrevistas permiten reconocer qué comportamientos, responsabilidades y formas de actuar
+          son atribuidos a cada uno de esos actores.
+        </p>
+      </div>
+
+      <!-- ─── Gráfico 1: Actores y entorno vial (Tableau) ─── -->
+      <div class="chapter__figure">
+        <div class="grafo-card" id="grafo-actores">
+          <div class="grafo-card__header">
+            <div class="grafo-card__avatar" style="background:rgba(45,156,219,.12);">
+              <svg width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <circle cx="14" cy="12" r="6" fill="#2D9CDB"/>
+                <path d="M4 32c0-6 4-10 10-10s10 4 10 10" fill="#2D9CDB" opacity=".85"/>
+                <circle cx="31" cy="14" r="5" fill="#2D9CDB" opacity=".6"/>
+                <path d="M22 32c0-5 4-9 9-9s9 4 9 9" fill="#2D9CDB" opacity=".5"/>
+              </svg>
+            </div>
+            <div class="grafo-card__meta">
+              <div class="grafo-card__org">Actores y entorno vial — Tableau</div>
+              <div class="grafo-card__subtitle">Comportamientos y responsabilidades atribuidos a cada actor vial</div>
+            </div>
+            <a href="https://public.tableau.com/views/Actoresyentornovial/Hoja1?:language=es-ES&:display_count=n&:origin=viz_share_link" class="grafo-card__expand" target="_blank" rel="noopener">
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+                <path d="M2 9L9 2M9 2H4M9 2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Ver en Tableau
+            </a>
+          </div>
+
+          <div class="grafo-card__body">
+            Distribución de los comportamientos asociados al riesgo vial según el actor al que
+            fueron atribuidos por las personas entrevistadas: conductores, motociclistas,
+            peatones y demás usuarios de la vía.
+          </div>
+
+          <div class="grafo-card__graph-wrapper grafo-card__graph-wrapper--iframe">
+            <iframe
+              src="https://public.tableau.com/views/Actoresyentornovial/Hoja1?:showVizHome=no&:embed=y&:language=es-ES&:display_count=n&:origin=viz_share_link"
+              title="Actores y entorno vial · Tableau"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="grafo-card__footer">
+            <div class="grafo-card__stats">
+              <span class="grafo-card__stat" style="color:rgba(255,255,255,.25);">Tableau Public</span>
+            </div>
+            <a href="https://public.tableau.com/views/Actoresyentornovial/Hoja1?:language=es-ES&:display_count=n&:origin=viz_share_link" class="grafo-card__fullscreen" target="_blank" rel="noopener">
+              Abrir en Tableau →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        Las personas entrevistadas tendieron a asociar a los conductores con una amplia variedad
+        de comportamientos capaces de incrementar el riesgo en las vías. En sus relatos no
+        predomina una única causa, sino un conjunto de prácticas cotidianas que van desde el
+        desconocimiento de las normas de tránsito hasta la agresividad, la conducción bajo
+        efectos del alcohol, el uso del teléfono o la falta de empatía hacia otros usuarios de
+        la vía.
+      </p>
+
+      <p>
+        En contraste, cuando el discurso se refiere a peatones y motociclistas, las explicaciones
+        suelen concentrarse en un número más reducido de situaciones específicas. Esto sugiere
+        que los conductores no solo ocupan un lugar central dentro de las percepciones sobre la
+        siniestralidad vial, sino que además son representados como el actor sobre el que recaen
+        la mayor cantidad de comportamientos asociados al riesgo.
+      </p>
+
+      <p>
+        En el discurso de los entrevistados, conducir no aparece únicamente como una actividad
+        técnica, sino como una práctica atravesada por actitudes y formas de relacionarse con
+        los demás.
+      </p>
+
+      <p>
+        Este hallazgo permite inferir que las personas entrevistadas no asocian la figura del
+        conductor con una única conducta de riesgo, sino con un conjunto de prácticas cotidianas
+        que influyen en la forma en que interpretan la siniestralidad vial. La amplitud de
+        categorías vinculadas a este actor sugiere que su comportamiento ocupa un lugar central
+        dentro de las explicaciones que construyen sobre el riesgo en las vías.
+      </p>
+
+      <div class="chapter-question chapter-question--dark">
+        <h3 class="chapter-question__title">¿Quién protagoniza la conversación digital sobre la siniestralidad vial?</h3>
+        <p>
+          Las entrevistas permitieron conocer cómo los conductores interpretan la siniestralidad
+          vial desde su experiencia cotidiana. Sin embargo, las redes sociales constituyen un
+          espacio donde personas con distintas experiencias de movilidad reaccionan públicamente
+          ante accidentes, infracciones y situaciones de riesgo. Analizar estos comentarios permite
+          identificar qué actores concentran la atención dentro del discurso digital y cuáles son
+          los temas que con mayor frecuencia se les atribuyen.
+        </p>
+      </div>
+
+      <!-- ─── Gráfico 2: Actor y tema (Tableau) ─── -->
+      <div class="chapter__figure">
+        <div class="grafo-card" id="grafo-actor-tema">
+          <div class="grafo-card__header">
+            <div class="grafo-card__avatar" style="background:rgba(200,33,90,.12);">
+              <svg width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <path d="M6 8h32a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H16l-8 7v-7H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z" fill="#C8215A" opacity=".85"/>
+                <circle cx="15" cy="19" r="2.5" fill="white"/>
+                <circle cx="22" cy="19" r="2.5" fill="white"/>
+                <circle cx="29" cy="19" r="2.5" fill="white"/>
+              </svg>
+            </div>
+            <div class="grafo-card__meta">
+              <div class="grafo-card__org">Actor y tema — Tableau</div>
+              <div class="grafo-card__subtitle">Actores y temas mencionados en los comentarios de TikTok</div>
+            </div>
+            <a href="https://public.tableau.com/views/Actorytema/Hoja1?:language=es-ES&:display_count=n&:origin=viz_share_link" class="grafo-card__expand" target="_blank" rel="noopener">
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+                <path d="M2 9L9 2M9 2H4M9 2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Ver en Tableau
+            </a>
+          </div>
+
+          <div class="grafo-card__body">
+            Cruce entre los actores viales mencionados en los comentarios publicados en TikTok
+            y los temas identificados durante la codificación: control vial, normalización de
+            conductas, señalización, quejas y llamados a las autoridades, entre otros.
+          </div>
+
+          <div class="grafo-card__graph-wrapper grafo-card__graph-wrapper--iframe">
+            <iframe
+              src="https://public.tableau.com/views/Actorytema/Hoja1?:showVizHome=no&:embed=y&:language=es-ES&:display_count=n&:origin=viz_share_link"
+              title="Actor y tema · Tableau"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="grafo-card__footer">
+            <div class="grafo-card__stats">
+              <span class="grafo-card__stat" style="color:rgba(255,255,255,.25);">Tableau Public</span>
+            </div>
+            <a href="https://public.tableau.com/views/Actorytema/Hoja1?:language=es-ES&:display_count=n&:origin=viz_share_link" class="grafo-card__fullscreen" target="_blank" rel="noopener">
+              Abrir en Tableau →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        El análisis de los comentarios publicados en TikTok muestra que los conductores
+        concentran la mayor cantidad de menciones en prácticamente todos los temas identificados
+        durante la codificación. Las referencias a su comportamiento representan el grupo más
+        numeroso, pero también predominan cuando la conversación aborda aspectos como el control
+        vial, la normalización de conductas, la señalización, las quejas o los llamados a las
+        autoridades.
+      </p>
+
+      <p>
+        Esta distribución sugiere que, dentro del discurso digital analizado, la conversación no
+        se limita a describir hechos o accidentes específicos, sino que tiende a interpretar la
+        siniestralidad vial a partir de las acciones y decisiones de quienes conducen. Aunque
+        otros actores, como motociclistas y autoridades, también aparecen en los comentarios, su
+        presencia resulta considerablemente menor en comparación con la atribuida a los
+        conductores.
+      </p>
+
+      <p>
+        El predominio de estas menciones evidencia que la figura del conductor funciona como el
+        principal referente para explicar el riesgo vial dentro de la conversación digital.
+        Incluso cuando los comentarios se orientan hacia temas relacionados con la
+        infraestructura, la regulación o la actuación institucional, las explicaciones suelen
+        volver al comportamiento de quienes conducen.
+      </p>
+
+      <p>
+        Este hallazgo permite inferir que el discurso digital analizado construye a los
+        conductores como el actor central de la siniestralidad vial. La recurrencia de las
+        menciones asociadas a este grupo sugiere que, para los usuarios que participan en la
+        conversación, las conductas de quienes conducen constituyen el principal marco desde el
+        cual se interpretan los riesgos presentes en las vías salvadoreñas.
+      </p>
+
+      <figure class="chapter__figure">
+        <img
+          src="assets/cap1parte2foto2.jpg"
+          alt="Una mujer cruza una avenida transitada cargando una canasta plástica, a pocos metros de una pasarela peatonal, mientras dos personas observan desde la acera."
+          loading="lazy"
+        >
+      </figure>
+
+      <p>
+        Los hallazgos presentados en este capítulo muestran que la siniestralidad vial no solo se
+        configura en las calles, sino también en la forma en que distintos actores la perciben,
+        la interpretan y la discuten. Mientras algunos usuarios, como los pasajeros del
+        transporte público, ocupan un lugar secundario dentro de estas narrativas, los
+        conductores concentran la mayor parte de las responsabilidades, comportamientos y
+        explicaciones atribuidas al riesgo vial, tanto en las entrevistas como en el discurso
+        digital. Estas representaciones permiten comprender quiénes protagonizan la conversación
+        sobre la seguridad vial, pero aún no explican por qué determinados comportamientos llegan
+        a normalizarse o reproducirse en la vida cotidiana.
+      </p>
+
+      <p>
+        El siguiente capítulo profundiza en esa dimensión cultural. A partir del análisis de más
+        datos digitales y de la narrativa hemerográfica, se explora cómo las creencias,
+        justificaciones y prácticas cotidianas contribuyen a la construcción de una cultura vial
+        que influye en la manera en que las personas conducen, transitan y conviven dentro del
+        espacio público.
+      </p>
+
+      <div class="chapter__next">
+        <a href="capitulo2.html" class="hero__cta">
+          Lee el siguiente capítulo
+          <svg class="hero__cta-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 7l5 3-5 3V7z" fill="currentColor"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     HALLAZGOS — CONCLUSIONES
+════════════════════════════════════════════ -->
+<section id="hallazgos" class="hallazgos">
+  <div class="container">
+    <p class="hallazgos__intro">
+      El análisis desarrollado a lo largo de esta investigación permite identificar patrones
+      recurrentes que explican la siniestralidad vial más allá de los datos estadísticos. Los
+      hallazgos evidencian que las conductas sociales, la percepción del riesgo y las
+      condiciones del entorno están profundamente conectadas, configurando un problema que
+      requiere soluciones integrales.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     INVESTIGADORES
+════════════════════════════════════════════ -->
+<section id="investigadores" class="investigators">
+  <div class="container">
+    <h2 class="investigators__title">Sobre nosotros</h2>
+    <div class="investigators__grid">
+
+      <!-- Investigador 1 -->
+      <div class="investigator-card">
+        <div class="investigator-card__avatar">
+          <img src="assets/amir-galeano.jpg" alt="Retrato de Amir Galeano" loading="lazy">
+        </div>
+        <h3 class="investigator-card__name">Amir Galeano</h3>
+        <p class="investigator-card__bio">
+          Comunicador en formación con interés en la investigación periodística, los
+          estudios culturales y el análisis de fenómenos sociales desde una perspectiva
+          interdisciplinaria. Su trayectoria académica se ha centrado en el diseño y
+          ejecución de investigaciones que integran análisis cualitativo, cuantitativo y
+          de discurso digital, así como en la elaboración de productos periodísticos
+          multimedia que combinan visualización de datos, narrativas interactivas y
+          divulgación científica.
+        </p>
+      </div>
+
+      <!-- Investigadora 2 -->
+      <div class="investigator-card">
+        <div class="investigator-card__avatar">
+          <img src="assets/adriana-flores.jpg" alt="Retrato de Adriana Flores" loading="lazy">
+        </div>
+        <h3 class="investigator-card__name">Adriana Flores</h3>
+        <p class="investigator-card__bio">
+          Comunicadora en formación interesada en la investigación periodística, la
+          comunicación estratégica y el análisis de problemáticas sociales. Su experiencia
+          académica incluye el desarrollo de proyectos de investigación basados en
+          metodologías mixtas, así como la producción de narrativas periodísticas
+          orientadas a facilitar la comprensión de fenómenos complejos mediante recursos
+          multimedia y herramientas de comunicación digital.
+        </p>
+      </div>
+
+      <!-- Investigador 3 -->
+      <div class="investigator-card">
+        <div class="investigator-card__avatar">
+          <img src="assets/kenneth-delgado.jpg" alt="Retrato de Kenneth Delgado" loading="lazy" style="object-position: 50% 75%;">
+        </div>
+        <h3 class="investigator-card__name">Kenneth Delgado</h3>
+        <p class="investigator-card__bio">
+          Comunicador en formación con interés en el análisis de datos, la investigación
+          social y el periodismo digital. Su trayectoria académica se ha orientado al
+          estudio de fenómenos sociales mediante metodologías cualitativas y cuantitativas,
+          con énfasis en la producción de contenidos periodísticos sustentados en
+          evidencia. Ha participado en proyectos de investigación relacionados con el
+          análisis del discurso, la visualización de datos y la comunicación pública.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     VIDEOS
+════════════════════════════════════════════ -->
+<section id="videos" class="videos">
+  <div class="container">
+    <h2 class="videos__title">Videos</h2>
+    <div class="videos__grid">
+
+      <!-- Video 1 -->
+      <div class="phone-mockup phone-mockup--featured">
+        <div class="phone-mockup__notch" aria-hidden="true"></div>
+        <div class="phone-mockup__screen">
+          <video class="phone-mockup__video" src="assets/video1.mp4" controls preload="metadata" playsinline></video>
+        </div>
+        <div class="phone-mockup__bar">
+          <div class="phone-mockup__dot"></div>
+          <div class="phone-mockup__dot"></div>
+          <div class="phone-mockup__dot"></div>
+          <div class="phone-mockup__dot"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="videos__cta">
+      <a href="videos.html" target="_blank" rel="noopener" class="hero__cta">
+        Ver todos los videos
+        <svg class="hero__cta-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 7l5 3-5 3V7z" fill="currentColor"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PÓDCAST
+════════════════════════════════════════════ -->
+<section id="podcast" class="podcast">
+  <!-- Hero foto pódcast -->
+  <div class="podcast__hero">
+    <div class="podcast__hero-placeholder">
+      <svg class="podcast__hero-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="40" cy="28" r="16" stroke="currentColor" stroke-width="2"/>
+        <rect x="34" y="8" width="12" height="28" rx="6" fill="currentColor"/>
+        <path d="M20 36c0 11 9 20 20 20s20-9 20-20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="40" y1="56" x2="40" y2="68" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <line x1="28" y1="68" x2="52" y2="68" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="container podcast__content">
+    <h2 class="podcast__title">Pódcast</h2>
+    <div class="podcast__grid">
+
+      <!-- Episodio 1 -->
+      <div class="podcast-card">
+        <div class="podcast-card__img">
+          <img src="assets/miniatura_podcast.jpeg" alt="Miniatura del pódcast: fila de pasajeros esperando abordar un autobús de transporte público." loading="lazy">
+        </div>
+        <div class="podcast-card__body">
+          <audio class="podcast-card__audio" preload="none" src="assets/podcast-1-mezcla.mp3"></audio>
+          <div class="podcast-card__player">
+            <button class="podcast-card__play" aria-label="Reproducir episodio 1">
+              <svg class="podcast-card__play-icon podcast-card__play-icon--play" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M6 4l12 6-12 6V4z" fill="currentColor"/>
+              </svg>
+              <svg class="podcast-card__play-icon podcast-card__play-icon--pause" viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden>
+                <rect x="5" y="4" width="4" height="12" rx="1" fill="currentColor"/>
+                <rect x="11" y="4" width="4" height="12" rx="1" fill="currentColor"/>
+              </svg>
+            </button>
+            <div class="podcast-card__waveform" aria-hidden="true">
+              <div class="waveform-bar"></div><div class="waveform-bar"></div>
+              <div class="waveform-bar"></div><div class="waveform-bar"></div>
+              <div class="waveform-bar"></div><div class="waveform-bar"></div>
+              <div class="waveform-bar"></div><div class="waveform-bar"></div>
+              <div class="waveform-bar"></div><div class="waveform-bar"></div>
+              <div class="waveform-bar"></div><div class="waveform-bar"></div>
+              <div class="waveform-bar"></div><div class="waveform-bar"></div>
+              <div class="waveform-bar"></div><div class="waveform-bar"></div>
+            </div>
+          </div>
+          <p class="podcast-card__episode">Capítulo 1</p>
+          <p class="podcast-card__episode-name">Conductores vs peatones</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GRAFOS INTERACTIVOS
+════════════════════════════════════════════ -->
+<section id="grafos" class="grafos section-pad">
+  <div class="container">
+    <h2 class="section-title">Redes de datos interactivas</h2>
+    <p class="grafos__intro">
+      Explora los datos de la investigación como grafos de red. Arrastra los nodos,
+      haz zoom con la rueda del ratón y haz clic en cualquier nodo para ver más información.
+    </p>
+
+    <div class="grafos__list">
+
+      <!-- ─── TARJETA 1: Red de factores ─── -->
+      <div class="grafo-card" id="grafo-red">
+        <div class="grafo-card__header">
+          <div class="grafo-card__avatar" style="background:rgba(255,193,7,.15);">
+            <svg width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="22" cy="22" r="6" fill="#FFC107"/>
+              <line x1="22" y1="16" x2="10" y2="8"  stroke="#FFC107" stroke-width="2" opacity=".7"/>
+              <line x1="22" y1="16" x2="34" y2="8"  stroke="#FFC107" stroke-width="2" opacity=".7"/>
+              <line x1="22" y1="28" x2="10" y2="36" stroke="#FFC107" stroke-width="2" opacity=".7"/>
+              <line x1="22" y1="28" x2="34" y2="36" stroke="#FFC107" stroke-width="2" opacity=".7"/>
+              <circle cx="10" cy="8"  r="3" fill="#E91E8C"/>
+              <circle cx="34" cy="8"  r="3" fill="#f44336"/>
+              <circle cx="10" cy="36" r="3" fill="#607d8b"/>
+              <circle cx="34" cy="36" r="3" fill="#E91E8C"/>
+            </svg>
+          </div>
+          <div class="grafo-card__meta">
+            <div class="grafo-card__org">Red de factores viales</div>
+            <div class="grafo-card__subtitle">18 nodos · Investigación 2026 · El Salvador</div>
+          </div>
+          <a href="grafico-red.html" class="grafo-card__expand" target="_blank" rel="noopener">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+              <path d="M2 9L9 2M9 2H4M9 2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Pantalla completa
+          </a>
+        </div>
+
+        <div class="grafo-card__body">
+          Visualiza cómo se interconectan los actores viales, los factores culturales, los
+          comportamientos de riesgo y el entorno físico que convergen en la siniestralidad vial.
+          Haz clic en cualquier nodo para leer su descripción.
+        </div>
+
+        <div class="grafo-card__graph-wrapper">
+          <div id="gc-red" style="width:100%;height:100%;"></div>
+
+          <div class="gc-hint">
+            <p>Arrastrar → mover</p>
+            <p>Scroll → zoom</p>
+            <p>Click nodo → info</p>
+          </div>
+
+          <div class="gc-legend" id="leg-red">
+            <h3>Categorías</h3>
+            <div class="gc-legend-item"><div class="gc-dot" style="background:#FFC107;"></div>Actores viales</div>
+            <div class="gc-legend-item"><div class="gc-dot" style="background:#E91E8C;"></div>Factores culturales</div>
+            <div class="gc-legend-item"><div class="gc-dot" style="background:#f44336;"></div>Comportamiento de riesgo</div>
+            <div class="gc-legend-item"><div class="gc-dot" style="background:#607d8b;"></div>Entorno físico</div>
+            <div class="gc-legend-item"><div class="gc-dot" style="background:#ffffff;"></div>Resultado central</div>
+          </div>
+
+          <div class="gc-panel" id="panel-red">
+            <button class="gc-panel__close" id="close-red" aria-label="Cerrar">
+              <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+                <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="gc-panel__tag"  id="ptag-red"></div>
+            <div class="gc-panel__name" id="pname-red"></div>
+            <div class="gc-panel__desc" id="pdesc-red"></div>
+            <div class="gc-panel__footer" id="pfoot-red"></div>
+          </div>
+        </div>
+
+        <div class="grafo-card__footer">
+          <div class="grafo-card__stats">
+            <span class="grafo-card__stat"><strong>18</strong> nodos</span>
+            <span class="grafo-card__stat"><strong id="lc-red">—</strong> conexiones</span>
+          </div>
+          <a href="grafico-red.html" class="grafo-card__fullscreen" target="_blank" rel="noopener">
+            Ver en pantalla completa →
+          </a>
+        </div>
+      </div>
+
+      <!-- ─── TARJETA 2: Red de víctimas ─── -->
+      <div class="grafo-card" id="grafo-victimas">
+        <div class="grafo-card__header">
+          <div class="grafo-card__avatar" style="background:rgba(0,242,230,.12);">
+            <svg width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <circle cx="22" cy="14" r="7" fill="#00F2E6"/>
+              <circle cx="22" cy="14" r="3" fill="#0d1117"/>
+              <path d="M8 40c0-8 6-14 14-14s14 6 14 14" stroke="#f44336" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="grafo-card__meta">
+            <div class="grafo-card__org">Red de víctimas viales</div>
+            <div class="grafo-card__subtitle">26 nodos · Lesionados y fallecidos por incidente · grosor = frecuencia</div>
+          </div>
+          <a href="grafico-victimas.html" class="grafo-card__expand" target="_blank" rel="noopener">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+              <path d="M2 9L9 2M9 2H4M9 2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Pantalla completa
+          </a>
+        </div>
+
+        <div class="grafo-card__body">
+          Relación entre el número de lesionados y fallecidos en los incidentes registrados.
+          El grosor de cada conexión indica cuántos incidentes comparten esa combinación.
+          El caso extremo: 5 lesionados y 15 fallecidos en un solo siniestro.
+        </div>
+
+        <div class="grafo-card__graph-wrapper">
+          <div id="gc-victimas" style="width:100%;height:100%;"></div>
+
+          <div class="gc-hint">
+            <p>Arrastrar → mover</p>
+            <p>Scroll → zoom</p>
+            <p>Click nodo → info</p>
+            <p>Hover línea → detalle</p>
+          </div>
+
+          <div class="gc-legend" id="leg-victimas">
+            <h3>Tipo de nodo</h3>
+            <div class="gc-legend-item"><div class="gc-dot" style="background:#fff;"></div>Categoría principal</div>
+            <div class="gc-legend-item"><div class="gc-dot" style="background:#00F2E6;"></div>N° lesionados</div>
+            <div class="gc-legend-item"><div class="gc-dot" style="background:#f44336;"></div>N° fallecidos</div>
+            <div class="gc-legend-item"><div class="gc-dot" style="background:#FFC107;"></div>Tipo especial</div>
+          </div>
+
+          <div class="gc-panel" id="panel-victimas">
+            <button class="gc-panel__close" id="close-victimas" aria-label="Cerrar">
+              <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+                <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <div class="gc-panel__tag"  id="ptag-victimas"></div>
+            <div class="gc-panel__name" id="pname-victimas"></div>
+            <div class="gc-panel__desc" id="pdesc-victimas"></div>
+            <div class="gc-panel__footer" id="pfoot-victimas"></div>
+          </div>
+        </div>
+
+        <div class="grafo-card__footer">
+          <div class="grafo-card__stats">
+            <span class="grafo-card__stat"><strong>26</strong> nodos</span>
+            <span class="grafo-card__stat"><strong id="lc-victimas">—</strong> conexiones</span>
+          </div>
+          <a href="grafico-victimas.html" class="grafo-card__fullscreen" target="_blank" rel="noopener">
+            Ver en pantalla completa →
+          </a>
+        </div>
+      </div>
+
+      <!-- ─── TARJETA 3: Lugar – Fallecidos ─── -->
+      <div class="grafo-card" id="grafo-lugar">
+        <div class="grafo-card__header">
+          <div class="grafo-card__avatar" style="background:rgba(255,107,53,.12);">
+            <svg width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M22 4C15.4 4 10 9.4 10 16c0 9 12 24 12 24s12-15 12-24c0-6.6-5.4-12-12-12z" fill="#FF6B35" opacity=".9"/>
+              <circle cx="22" cy="16" r="4" fill="#0d1117"/>
+            </svg>
+          </div>
+          <div class="grafo-card__meta">
+            <div class="grafo-card__org">Red Lugar – Fallecidos</div>
+            <div class="grafo-card__subtitle">37 nodos · Departamento vs. número de fallecidos · El Salvador</div>
+          </div>
+          <a href="grafico-lugar-fallecidos.html" class="grafo-card__expand" target="_blank" rel="noopener">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+              <path d="M2 9L9 2M9 2H4M9 2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Pantalla completa
+          </a>
+        </div>
+
+        <div class="grafo-card__body">
+          Mapa de red que muestra qué departamentos y lugares de El Salvador concentran más
+          fallecidos. San Salvador lidera con 51 incidentes de 1 fallecido y un caso de 15 fallecidos.
+          Cada color representa un departamento distinto.
+        </div>
+
+        <div class="grafo-card__graph-wrapper grafo-card__graph-wrapper--iframe">
+          <iframe
+            src="https://gephi.org/gephi-lite/?file=https://raw.githubusercontent.com/Reversa2410/Grafos-web/refs/heads/main/lugar-fallecidos.gexf"
+            title="Red Lugar – Fallecidos en Gephi Lite"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <div class="grafo-card__footer">
+          <div class="grafo-card__stats">
+            <span class="grafo-card__stat"><strong>37</strong> nodos · <strong>76</strong> conexiones</span>
+            <span class="grafo-card__stat" style="color:rgba(255,255,255,.25);">Gephi Lite</span>
+          </div>
+          <a href="https://gephi.org/gephi-lite/?file=https://raw.githubusercontent.com/Reversa2410/Grafos-web/refs/heads/main/lugar-fallecidos.gexf" class="grafo-card__fullscreen" target="_blank" rel="noopener">
+            Abrir en Gephi Lite →
+          </a>
+        </div>
+      </div>
+
+      <!-- ─── TARJETA 4: Flourish ─── -->
+      <div class="grafo-card" id="grafo-flourish">
+        <div class="grafo-card__header">
+          <div class="grafo-card__avatar" style="background:rgba(255,107,53,.12);">
+            <svg width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <rect x="4" y="28" width="6" height="12" rx="2" fill="#FF6B35"/>
+              <rect x="14" y="18" width="6" height="22" rx="2" fill="#FF6B35" opacity=".8"/>
+              <rect x="24" y="10" width="6" height="30" rx="2" fill="#FF6B35" opacity=".9"/>
+              <rect x="34" y="22" width="6" height="18" rx="2" fill="#FF6B35" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="grafo-card__meta">
+            <div class="grafo-card__org">Visualización de datos — Flourish</div>
+            <div class="grafo-card__subtitle">Lugar – Fallecidos · El Salvador · Investigación 2026</div>
+          </div>
+          <a href="https://public.flourish.studio/visualisation/29430900/" class="grafo-card__expand" target="_blank" rel="noopener">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+              <path d="M2 9L9 2M9 2H4M9 2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            Ver en Flourish
+          </a>
+        </div>
+
+        <div class="grafo-card__body">
+          Visualización interactiva del cruce entre lugar del accidente y número de fallecidos,
+          construida con Flourish. Pasa el cursor sobre los elementos para ver los detalles de cada registro.
+        </div>
+
+        <div class="grafo-card__graph-wrapper grafo-card__graph-wrapper--iframe">
+          <iframe
+            src="https://flo.uri.sh/visualisation/29430900/embed"
+            title="Lugar – Fallecidos · Flourish"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <div class="grafo-card__footer">
+          <div class="grafo-card__stats">
+            <span class="grafo-card__stat" style="color:rgba(255,255,255,.25);">Flourish Studio</span>
+          </div>
+          <a href="https://public.flourish.studio/visualisation/29430900/" class="grafo-card__fullscreen" target="_blank" rel="noopener">
+            Abrir en Flourish →
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /grafos__list -->
+  </div><!-- /container -->
+</section>
+
+<!-- Tooltip compartido para aristas -->
+<div class="gc-tip" id="gc-tip-global"></div>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 Factores culturales y siniestralidad vial · Investigación académica · El Salvador</p>
+  </div>
+</footer>
+
+<!-- Scroll-to-top -->
+<button class="scroll-top" aria-label="Volver al inicio">
+  <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M10 15V5M5 10l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<!-- ── Scripts ── -->
+<!-- GSAP CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- Force Graph (grafos interactivos) -->
+<script src="https://unpkg.com/force-graph@1/dist/force-graph.min.js"></script>
+
+<!-- App scripts -->
+<script src="js/navbar.js"></script>
+<script src="js/animations.js"></script>
+
+<!-- ── Grafo 1: Red de factores ── -->
+<script>
+(function () {
+  const COLOR = {
+    actor: '#FFC107', cultural: '#E91E8C',
+    comportamiento: '#f44336', entorno: '#607d8b', resultado: '#ffffff',
+  };
+  const LABEL = {
+    actor: 'Actor vial', cultural: 'Factor cultural',
+    comportamiento: 'Comportamiento de riesgo', entorno: 'Entorno físico', resultado: 'Resultado',
+  };
+  const nodes = [
+    { id: 0,  name: 'Siniestralidad Vial',          group: 'resultado',       val: 30, desc: 'Fenómeno central que agrupa todos los accidentes con víctimas o daños en vías públicas. En El Salvador, 2026 registró 658 fallecidos y 10,397 siniestros.' },
+    { id: 1,  name: 'Conductores',                   group: 'actor',           val: 14, desc: 'Actor más determinante. Conocen las normas pero las incumplen deliberadamente o las interpretan a conveniencia propia.' },
+    { id: 2,  name: 'Motociclistas',                  group: 'actor',           val: 13, desc: 'Grupo de alta vulnerabilidad. Frecuente omisión de casco y uso impredecible de carriles los convierte en actores clave.' },
+    { id: 3,  name: 'Peatones',                       group: 'actor',           val: 10, desc: 'Su comportamiento influye de forma significativa: cruce indebido de vías y distracción por teléfonos móviles incrementan el riesgo.' },
+    { id: 4,  name: 'Autoridades de tránsito',        group: 'actor',           val: 11, desc: 'Papel regulador y disuasivo. La percepción ciudadana revela confianza limitada en su imparcialidad y consistencia.' },
+    { id: 5,  name: 'Cultura vial',                   group: 'cultural',        val: 13, desc: 'Sistema de hábitos, percepciones y normas compartidas que condicionan el comportamiento en la vía pública.' },
+    { id: 6,  name: 'Imprudencia',                    group: 'cultural',        val: 11, desc: 'Toma de decisiones arriesgadas de forma consciente o inconsciente en el entorno vial.' },
+    { id: 7,  name: 'Normalización del riesgo',       group: 'cultural',        val: 10, desc: 'Tolerancia colectiva al peligro. La repetición de conductas riesgosas sin consecuencias los vuelve parte de la rutina.' },
+    { id: 8,  name: 'Incumplimiento de normas',       group: 'cultural',        val: 12, desc: 'Violación deliberada de señales de tránsito, límites de velocidad y reglas viales. Conducta ampliamente normalizada.' },
+    { id: 9,  name: 'Percepción limitada del riesgo', group: 'cultural',        val: 9,  desc: 'Subestimación de los peligros reales del tránsito. Genera conductas imprudentes por falta de conciencia vial.' },
+    { id: 10, name: 'Velocidad excesiva',              group: 'comportamiento',  val: 10, desc: 'Superar los límites de velocidad es el factor de riesgo más frecuente asociado a siniestros con víctimas fatales.' },
+    { id: 11, name: 'Conducción bajo alcohol',         group: 'comportamiento',  val: 9,  desc: 'El consumo de alcohol altera el tiempo de reacción y la capacidad de toma de decisiones viales.' },
+    { id: 12, name: 'Distracciones al conducir',       group: 'comportamiento',  val: 9,  desc: 'Uso de teléfonos móviles y otras distracciones que reducen la atención en la vía de forma crítica.' },
+    { id: 13, name: 'Falta de casco / cinturón',       group: 'comportamiento',  val: 8,  desc: 'Omisión de equipos de protección que agravan significativamente las consecuencias de los siniestros.' },
+    { id: 14, name: 'Infraestructura deficiente',      group: 'entorno',         val: 10, desc: 'Baches, vías deterioradas y ausencia de ciclovías obligan a conductores y peatones a maniobras de riesgo.' },
+    { id: 15, name: 'Señalización insuficiente',       group: 'entorno',         val: 9,  desc: 'Falta o deterioro de señales que desorientan a conductores y peatones, aumentando el riesgo de colisión.' },
+    { id: 16, name: 'Vías congestionadas',             group: 'entorno',         val: 8,  desc: 'Alta densidad vehicular que incrementa la probabilidad de colisiones y dificulta la circulación segura.' },
+    { id: 17, name: 'Factor humano',                   group: 'cultural',        val: 12, desc: 'El elemento humano es responsable de más del 90% de los siniestros, según estudios de la OMS.' },
+  ];
+  const links = [
+    {source:1,target:0,value:3},{source:2,target:0,value:3},{source:3,target:0,value:2},{source:4,target:0,value:2},
+    {source:5,target:0,value:3},{source:8,target:0,value:3},{source:17,target:0,value:3},
+    {source:10,target:0,value:3},{source:11,target:0,value:2},{source:12,target:0,value:2},
+    {source:14,target:0,value:2},{source:16,target:0,value:2},
+    {source:5,target:6,value:2},{source:5,target:7,value:2},{source:5,target:8,value:3},{source:5,target:9,value:2},
+    {source:7,target:8,value:2},{source:9,target:6,value:2},{source:17,target:5,value:2},{source:17,target:6,value:2},{source:17,target:9,value:2},
+    {source:6,target:1,value:2},{source:6,target:2,value:2},{source:8,target:1,value:3},{source:8,target:2,value:2},{source:8,target:3,value:2},{source:9,target:3,value:2},
+    {source:10,target:1,value:2},{source:10,target:2,value:2},{source:11,target:1,value:2},{source:11,target:2,value:2},{source:12,target:1,value:2},{source:12,target:3,value:2},{source:13,target:2,value:3},
+    {source:14,target:1,value:2},{source:14,target:3,value:2},{source:15,target:3,value:2},{source:16,target:1,value:2},
+    {source:4,target:8,value:2},{source:4,target:10,value:2},{source:15,target:14,value:2},
+  ];
+  document.getElementById('lc-red').textContent = links.length;
+  const container = document.getElementById('gc-red');
+  let hovered = null;
+  const G = ForceGraph()(container)
+    .width(container.offsetWidth).height(container.offsetHeight)
+    .backgroundColor('#0d1117').graphData({nodes, links})
+    .nodeCanvasObject((node, ctx, gs) => {
+      const col = COLOR[node.group], r = Math.sqrt(Math.max(node.val,1)) * 2.2;
+      if (node === hovered) { ctx.beginPath(); ctx.arc(node.x,node.y,r+5,0,2*Math.PI); ctx.fillStyle=col+'33'; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(node.x,node.y,r,0,2*Math.PI); ctx.fillStyle=col; ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.lineWidth=0.6; ctx.stroke();
+      const fs = Math.max(11/gs,1.5), lbl = node.name.length>22?node.name.slice(0,20)+'…':node.name;
+      ctx.font=`500 ${fs}px Inter,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='top';
+      ctx.shadowColor='#0d1117'; ctx.shadowBlur=3; ctx.fillStyle='rgba(255,255,255,0.88)';
+      ctx.fillText(lbl, node.x, node.y+r+2/gs); ctx.shadowBlur=0;
+    })
+    .nodePointerAreaPaint((node,color,ctx) => { const r=Math.sqrt(Math.max(node.val,1))*2.2; ctx.beginPath(); ctx.arc(node.x,node.y,r,0,2*Math.PI); ctx.fillStyle=color; ctx.fill(); })
+    .linkColor(()=>'rgba(180,180,255,0.18)').linkWidth(l=>0.5+l.value*0.35)
+    .linkDirectionalArrowLength(8).linkDirectionalArrowRelPos(1).linkDirectionalArrowColor(()=>'rgba(200,200,255,0.65)')
+    .linkDirectionalParticles(2).linkDirectionalParticleWidth(l=>1.2+l.value*0.2)
+    .linkDirectionalParticleColor(()=>'rgba(255,193,7,0.7)').linkDirectionalParticleSpeed(0.004)
+    .onNodeHover(node => { hovered=node; container.style.cursor=node?'pointer':'default'; })
+    .onNodeClick(node => showInfoRed(node))
+    .onBackgroundClick(() => hideInfoRed());
+  G.d3Force('charge').strength(-500);
+  G.d3Force('link').distance(80);
+  G.onEngineStop(() => G.zoomToFit(600, 60));
+  function showInfoRed(node) {
+    const p = document.getElementById('panel-red');
+    const nl = links.filter(l => { const s=typeof l.source==='object'?l.source.id:l.source, t=typeof l.target==='object'?l.target.id:l.target; return s===node.id||t===node.id; });
+    document.getElementById('ptag-red').textContent = LABEL[node.group];
+    document.getElementById('ptag-red').style.color  = COLOR[node.group];
+    document.getElementById('pname-red').textContent = node.name;
+    document.getElementById('pdesc-red').textContent = node.desc;
+    document.getElementById('pfoot-red').textContent = `${nl.length} conexión(es) con otros factores`;
+    p.classList.add('visible');
+    G.centerAt(node.x, node.y, 800); G.zoom(3.5, 800);
+  }
+  function hideInfoRed() { document.getElementById('panel-red').classList.remove('visible'); }
+  document.getElementById('close-red').addEventListener('click', hideInfoRed);
+  window.addEventListener('resize', () => G.width(container.offsetWidth).height(container.offsetHeight));
+})();
+</script>
+
+<!-- ── Grafo 2: Red de víctimas ── -->
+<script>
+(function () {
+  const COLOR = { categoria:'#ffffff', lesionados:'#00F2E6', fallecidos:'#f44336', especial:'#FFC107' };
+  const LABEL  = { categoria:'Categoría principal', lesionados:'Cantidad de lesionados', fallecidos:'Cantidad de fallecidos', especial:'Tipo especial' };
+  const DESC = {
+    'Lesionados':'Nodo raíz que agrupa todos los registros de personas lesionadas.',
+    'Fallecidos':'Nodo raíz que agrupa todos los registros de personas fallecidas.',
+    '1 lesionado':'18 incidentes tuvieron 1 lesionado y 1 fallecido — la combinación más frecuente del dataset.',
+    '2 lesionados':'10 incidentes con 2 lesionados registraron 1 fallecido.',
+    '3 lesionados':'8 incidentes con 3 lesionados y 1 fallecido registrado.',
+    '4 lesionados':'5 incidentes con 4 lesionados y 1 fallecido.',
+    '5 lesionados':'Se relaciona con múltiples cantidades de fallecidos: 1, 3, 4 y hasta 15 fallecidos.',
+    '6 lesionados':'Conectado a 1 y 3 fallecidos, cada uno en 1 incidente.',
+    '7 lesionados':'1 incidente con 7 lesionados y 2 fallecidos.',
+    '10 lesionados':'Conectado a 1 y 2 fallecidos (1 incidente cada uno).',
+    '12 lesionados':'2 incidentes con 1 fallecido y 2 incidentes con 2 fallecidos.',
+    '14 lesionados':'1 incidente con 14 lesionados y 5 fallecidos.',
+    '15 lesionados':'1 incidente con 15 lesionados y 1 fallecido.',
+    '18 lesionados':'1 incidente con 18 lesionados y 2 fallecidos.',
+    '21 lesionados':'1 incidente con 21 lesionados y 1 fallecido.',
+    '1 fallecido':'El resultado más frecuente: aparece en la mayoría de combinaciones.',
+    '2 fallecidos':'Segundo resultado más frecuente. Conectado a varios tipos de incidentes.',
+    '3 fallecidos':'Presente en 3 tipos de incidentes: con 1, 2, 5 y 6 lesionados.',
+    '4 fallecidos':'Registrado en incidentes con 1 y 5 lesionados.',
+    '5 fallecidos':'1 incidente extremo con 14 lesionados y 5 fallecidos.',
+    '15 fallecidos':'Caso excepcional: 15 fallecidos en un incidente con 5 lesionados.',
+    'Animal':'Incidentes donde un animal es causante o víctima.',
+    'No específica':'Causa no especificada en el registro.',
+    '2 lesionado':'Registro de 2 lesionados con 1 fallecido (1 incidente).',
+    '5 lesionado':'Registro de 5 lesionados con 4 fallecidos (1 incidente).',
+    '2 fallecido':'Variante de registro de 2 fallecidos, presente en 1 incidente.',
+  };
+  const S = 4;
+  const nodes = [
+    {id:'Lesionados',   name:'Lesionados',    group:'categoria',  val:24, x:-30,         y:-130},
+    {id:'Fallecidos',   name:'Fallecidos',    group:'categoria',  val:24, x:18,          y:-130},
+    {id:'10 lesionados',name:'10 lesionados', group:'lesionados', val:10, x:21.28*S,     y:38.42*S},
+    {id:'2 fallecidos', name:'2 fallecidos',  group:'fallecidos', val:17, x:10.10*S,     y:40.17*S},
+    {id:'18 lesionados',name:'18 lesionados', group:'lesionados', val:10, x:13.60*S,     y:56.04*S},
+    {id:'1 lesionado',  name:'1 lesionado',   group:'lesionados', val:22, x:0.87*S,      y:30.76*S},
+    {id:'1 fallecido',  name:'1 fallecido',   group:'fallecidos', val:24, x:2.58*S,      y:24.65*S},
+    {id:'5 lesionados', name:'5 lesionados',  group:'lesionados', val:13, x:-29.51*S,    y:36.01*S},
+    {id:'4 fallecidos', name:'4 fallecidos',  group:'fallecidos', val:12, x:-33.56*S,    y:30.05*S},
+    {id:'2 lesionados', name:'2 lesionados',  group:'lesionados', val:17, x:7.50*S,      y:30.11*S},
+    {id:'3 lesionados', name:'3 lesionados',  group:'lesionados', val:13, x:3.98*S,      y:20.78*S},
+    {id:'2 fallecido',  name:'2 fallecido',   group:'fallecidos', val:9,  x:26.17*S,     y:25.75*S},
+    {id:'15 fallecidos',name:'15 fallecidos', group:'fallecidos', val:10, x:-41.87*S,    y:42.37*S},
+    {id:'4 lesionados', name:'4 lesionados',  group:'lesionados', val:12, x:0*S,         y:19.38*S},
+    {id:'6 lesionados', name:'6 lesionados',  group:'lesionados', val:10, x:-16.22*S,    y:23.34*S},
+    {id:'3 fallecidos', name:'3 fallecidos',  group:'fallecidos', val:11, x:-15.77*S,    y:34.22*S},
+    {id:'Animal',       name:'Animal',        group:'especial',   val:12, x:-130,        y:-95},
+    {id:'12 lesionados',name:'12 lesionados', group:'lesionados', val:11, x:13.70*S,     y:34.09*S},
+    {id:'No específica',name:'No específica', group:'especial',   val:10, x:17.60*S,     y:18.56*S},
+    {id:'14 lesionados',name:'14 lesionados', group:'lesionados', val:10, x:140,         y:-90},
+    {id:'5 fallecidos', name:'5 fallecidos',  group:'fallecidos', val:10, x:115,         y:-110},
+    {id:'21 lesionados',name:'21 lesionados', group:'lesionados', val:10, x:-3.46*S,     y:7.02*S},
+    {id:'7 lesionados', name:'7 lesionados',  group:'lesionados', val:10, x:21.23*S,     y:52.86*S},
+    {id:'15 lesionados',name:'15 lesionados', group:'lesionados', val:10, x:12.41*S,     y:8.20*S},
+    {id:'2 lesionado',  name:'2 lesionado',   group:'lesionados', val:9,  x:4.69*S,      y:5.82*S},
+    {id:'5 lesionado',  name:'5 lesionado',   group:'lesionados', val:9,  x:-46.72*S,    y:27.03*S},
+  ];
+  const links = [
+    {source:'Lesionados',target:'Fallecidos',value:1},
+    {source:'10 lesionados',target:'2 fallecidos',value:1},{source:'18 lesionados',target:'2 fallecidos',value:1},
+    {source:'1 lesionado',target:'1 fallecido',value:18},{source:'5 lesionados',target:'4 fallecidos',value:2},
+    {source:'2 lesionados',target:'1 fallecido',value:10},{source:'1 lesionado',target:'4 fallecidos',value:1},
+    {source:'3 lesionados',target:'1 fallecido',value:8},{source:'1 lesionado',target:'2 fallecidos',value:5},
+    {source:'5 lesionados',target:'1 fallecido',value:1},{source:'2 lesionados',target:'2 fallecidos',value:3},
+    {source:'2 lesionados',target:'2 fallecido',value:1},{source:'5 lesionados',target:'15 fallecidos',value:1},
+    {source:'4 lesionados',target:'1 fallecido',value:5},{source:'6 lesionados',target:'3 fallecidos',value:1},
+    {source:'1 lesionado',target:'3 fallecidos',value:1},{source:'12 lesionados',target:'1 fallecido',value:2},
+    {source:'5 lesionados',target:'3 fallecidos',value:1},{source:'1 lesionado',target:'No específica',value:1},
+    {source:'6 lesionados',target:'1 fallecido',value:1},{source:'12 lesionados',target:'2 fallecidos',value:2},
+    {source:'14 lesionados',target:'5 fallecidos',value:1},{source:'21 lesionados',target:'1 fallecido',value:1},
+    {source:'7 lesionados',target:'2 fallecidos',value:1},{source:'2 lesionados',target:'3 fallecidos',value:1},
+    {source:'15 lesionados',target:'1 fallecido',value:1},{source:'10 lesionados',target:'1 fallecido',value:1},
+    {source:'2 lesionado',target:'1 fallecido',value:1},{source:'5 lesionado',target:'4 fallecidos',value:1},
+  ];
+  nodes.forEach(n => { n.fx = n.x; n.fy = n.y; });
+  document.getElementById('lc-victimas').textContent = links.length;
+  const container = document.getElementById('gc-victimas');
+  const tip = document.getElementById('gc-tip-global');
+  let hovered = null;
+  const G = ForceGraph()(container)
+    .width(container.offsetWidth).height(container.offsetHeight)
+    .backgroundColor('#0d1117').graphData({nodes, links})
+    .nodeCanvasObject((node, ctx, gs) => {
+      const col = COLOR[node.group], r = Math.sqrt(Math.max(node.val,1)) * 2.2;
+      if (node === hovered) { ctx.beginPath(); ctx.arc(node.x,node.y,r+5,0,2*Math.PI); ctx.fillStyle=col+'33'; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(node.x,node.y,r,0,2*Math.PI); ctx.fillStyle=col; ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.lineWidth=0.6; ctx.stroke();
+      const fs=Math.max(11/gs,1.5), lbl=node.name.length>22?node.name.slice(0,20)+'…':node.name;
+      ctx.font=`500 ${fs}px Inter,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='top';
+      ctx.shadowColor='#0d1117'; ctx.shadowBlur=3; ctx.fillStyle='rgba(255,255,255,0.88)';
+      ctx.fillText(lbl, node.x, node.y+r+2/gs); ctx.shadowBlur=0;
+    })
+    .nodePointerAreaPaint((node,color,ctx) => { const r=Math.sqrt(Math.max(node.val,1))*2.2; ctx.beginPath(); ctx.arc(node.x,node.y,r,0,2*Math.PI); ctx.fillStyle=color; ctx.fill(); })
+    .linkColor(l => { const a=Math.min(0.15+(l.value||1)*0.025,0.72); return `rgba(180,200,255,${a})`; })
+    .linkWidth(l => 0.5+Math.log((l.value||1)+1)*1.6)
+    .linkDirectionalArrowLength(8).linkDirectionalArrowRelPos(1)
+    .linkDirectionalArrowColor(l => { const a=Math.min(0.4+(l.value||1)*0.03,0.9); return `rgba(180,200,255,${a})`; })
+    .linkDirectionalParticles(l => Math.min(Math.ceil((l.value||1)/4)+1,4))
+    .linkDirectionalParticleWidth(l => 1.0+Math.log((l.value||1)+1)*0.4)
+    .linkDirectionalParticleColor(()=>'rgba(0,242,230,0.75)')
+    .linkDirectionalParticleSpeed(l => 0.003+(l.value||1)*0.0007)
+    .onNodeHover(node => { hovered=node; container.style.cursor=node?'pointer':'default'; })
+    .onNodeClick(node => showInfoV(node))
+    .onBackgroundClick(() => hideInfoV())
+    .onLinkHover(link => {
+      if (link) {
+        const s=typeof link.source==='object'?link.source.name:link.source, t=typeof link.target==='object'?link.target.name:link.target;
+        tip.innerHTML=`<strong style="color:#00F2E6">${link.value}</strong> incidente(s): ${s} → ${t}`;
+        tip.style.opacity='1';
+      } else { tip.style.opacity='0'; }
+    });
+  G.d3Force('charge', null); G.d3Force('link', null); G.d3Force('center', null);
+  G.onEngineStop(() => G.zoomToFit(600, 60));
+  function showInfoV(node) {
+    const p = document.getElementById('panel-victimas');
+    const nl = links.filter(l => { const s=typeof l.source==='object'?l.source.id:l.source, t=typeof l.target==='object'?l.target.id:l.target; return s===node.id||t===node.id; });
+    const tw = nl.reduce((a,l)=>a+(l.value||1),0);
+    document.getElementById('ptag-victimas').textContent = LABEL[node.group];
+    document.getElementById('ptag-victimas').style.color  = COLOR[node.group];
+    document.getElementById('pname-victimas').textContent = node.name;
+    document.getElementById('pdesc-victimas').textContent = DESC[node.id]||'Sin descripción disponible.';
+    document.getElementById('pfoot-victimas').textContent = `${nl.length} conexión(es) · ${tw} incidente(s)`;
+    p.classList.add('visible');
+    G.centerAt(node.x, node.y, 800); G.zoom(3, 800);
+  }
+  function hideInfoV() { document.getElementById('panel-victimas').classList.remove('visible'); }
+  document.getElementById('close-victimas').addEventListener('click', hideInfoV);
+  window.addEventListener('resize', () => G.width(container.offsetWidth).height(container.offsetHeight));
+})();
+</script>
+
+<!-- ── Grafo 3: Lugar – Fallecidos → Gephi Lite (iframe, sin JS local) ── -->
+<script>
+(function () { return;
+  const LUGAR_COLOR = {
+    'San Salvador':'#E91E8C',
+  const COLOR = { raiz:'#ffffff', fallecidos:'#FF6B35', especial:'#FFC107', lesionados:'#00F2E6' };
+  const LABEL = { raiz:'Nodo raíz', lugar:'Lugar del accidente', fallecidos:'N° de fallecidos', especial:'Tipo especial', lesionados:'N° de lesionados' };
+  const nodeColor = n => n.group==='lugar' ? (LUGAR_COLOR[n.name]||'#B0BEC5') : (COLOR[n.group]||'#aaa');
+  const nodes = [
+    {id:'Lugar',name:'Lugar',group:'raiz',val:26,desc:'Nodo raíz que agrupa todos los departamentos y lugares donde ocurrieron los siniestros.'},
+    {id:'Fallecidos',name:'Fallecidos',group:'raiz',val:26,desc:'Nodo raíz que agrupa los distintos conteos de fallecidos registrados por incidente.'},
+    {id:'San Salvador',name:'San Salvador',group:'lugar',val:28,desc:'51 incidentes con 1 fallecido, 8 con 2, 3 con 4, 1 con 11 y 1 con 15 fallecidos.'},
+    {id:'Santa Ana',name:'Santa Ana',group:'lugar',val:18,desc:'21 incidentes con 1 fallecido y 2 con 2 fallecidos.'},
+    {id:'Sonsonate',name:'Sonsonate',group:'lugar',val:18,desc:'19 incidentes con 1 fallecido, 6 con 2 y 2 con 3 fallecidos.'},
+    {id:'La Libertad',name:'La Libertad',group:'lugar',val:17,desc:'17 incidentes con 1 fallecido, 1 con 2 y 3 con 3 fallecidos.'},
+    {id:'La libertad',name:'La libertad',group:'lugar',val:9,desc:'Registro con variante de escritura (l minúscula). Dato original del archivo.'},
+    {id:'La Liberad',name:'La Liberad',group:'lugar',val:9,desc:'Registro con error tipográfico (sin "t"). Dato original del archivo.'},
+    {id:'La Paz',name:'La Paz',group:'lugar',val:15,desc:'11 incidentes con 1 fallecido y 3 con 3 fallecidos.'},
+    {id:'Usulután',name:'Usulután',group:'lugar',val:15,desc:'12 incidentes con 1 fallecido, 3 con 2 y 1 con 3 fallecidos.'},
+    {id:'Ahuachapán',name:'Ahuachapán',group:'lugar',val:13,desc:'7 incidentes con 1 fallecido y 2 con 2 fallecidos.'},
+    {id:'San Vicente',name:'San Vicente',group:'lugar',val:13,desc:'7 incidentes con 1 fallecido y 1 con 2 fallecidos.'},
+    {id:'San Miguel',name:'San Miguel',group:'lugar',val:12,desc:'8 incidentes con 1 fallecido.'},
+    {id:'Chalatenango',name:'Chalatenango',group:'lugar',val:12,desc:'5 incidentes con 1 fallecido y 2 con 4 fallecidos.'},
+    {id:'Cuscatlán',name:'Cuscatlán',group:'lugar',val:11,desc:'5 incidentes con 1 fallecido y 1 con 2 fallecidos.'},
+    {id:'Morazán',name:'Morazán',group:'lugar',val:11,desc:'5 incidentes con 1 fallecido, 1 con 2 y 1 con 5 fallecidos.'},
+    {id:'La Unión',name:'La Unión',group:'lugar',val:9,desc:'3 incidentes con 1 fallecido.'},
+    {id:'Cabañas',name:'Cabañas',group:'lugar',val:9,desc:'3 incidentes con 1 fallecido.'},
+    {id:'Carretera a Comalapa',name:'Carretera a Comalapa',group:'lugar',val:7,desc:'1 incidente con 1 fallecido.'},
+    {id:'Carretera Panamericana; Usulután',name:'Carretera Panamericana; Usulután',group:'lugar',val:7,desc:'1 incidente con 1 fallecido.'},
+    {id:'Acajutla',name:'Acajutla',group:'lugar',val:7,desc:'1 incidente con 1 fallecido.'},
+    {id:'Atecozol',name:'Atecozol',group:'lugar',val:7,desc:'1 incidente con 1 fallecido.'},
+    {id:'carretera a Opico',name:'carretera a Opico',group:'lugar',val:7,desc:'1 incidente con 1 fallecido.'},
+    {id:'Ilopango',name:'Ilopango',group:'lugar',val:7,desc:'1 incidente en Ilopango con 2 lesionados.'},
+    {id:'1 fallecido',name:'1 fallecido',group:'fallecidos',val:26,desc:'El resultado más frecuente. Presente en todos los departamentos.'},
+    {id:'2 fallecidos',name:'2 fallecidos',group:'fallecidos',val:18,desc:'Segundo resultado más común. Registrado en 8 lugares distintos.'},
+    {id:'2 fallecido',name:'2 fallecido',group:'fallecidos',val:9,desc:'Variante tipográfica de "2 fallecidos". Dato original del archivo Gephi.'},
+    {id:'3 fallecidos',name:'3 fallecidos',group:'fallecidos',val:14,desc:'Registrado en La Paz (3), Sonsonate (2), La Libertad (3) y Usulután (1).'},
+    {id:'4 fallecidos',name:'4 fallecidos',group:'fallecidos',val:12,desc:'Registrado en San Salvador (3) y Chalatenango (2).'},
+    {id:'5 fallecidos',name:'5 fallecidos',group:'fallecidos',val:10,desc:'1 incidente en Morazán con 5 fallecidos.'},
+    {id:'11 fallecidos',name:'11 fallecidos',group:'fallecidos',val:10,desc:'1 incidente en San Salvador con 11 fallecidos.'},
+    {id:'15 fallecidos',name:'15 fallecidos',group:'fallecidos',val:10,desc:'El caso más grave: 1 incidente en San Salvador con 15 fallecidos.'},
+    {id:'Animal',name:'Animal',group:'especial',val:9,desc:'Incidente donde un animal fue causante o involucrado. Vinculado a La Libertad.'},
+    {id:'No específica',name:'No específica',group:'especial',val:9,desc:'Causa no especificada en el registro. Vinculado a San Salvador.'},
+    {id:'1 lesionado',name:'1 lesionado',group:'lesionados',val:7,desc:'1 incidente en San Salvador con 1 lesionado, sin fallecidos.'},
+    {id:'2 lesionados',name:'2 lesionados',group:'lesionados',val:7,desc:'1 incidente en Ilopango con 2 lesionados, sin fallecidos.'},
+    {id:'5 lesionados',name:'5 lesionados',group:'lesionados',val:7,desc:'1 incidente en San Salvador con 5 lesionados, sin fallecidos.'},
+  ];
+  const links = [
+    {source:'Lugar',target:'Fallecidos',value:1},
+    {source:'Lugar',target:'San Salvador',value:1},{source:'Lugar',target:'Santa Ana',value:1},
+    {source:'Lugar',target:'Sonsonate',value:1},{source:'Lugar',target:'La Libertad',value:1},
+    {source:'Lugar',target:'La libertad',value:1},{source:'Lugar',target:'La Liberad',value:1},
+    {source:'Lugar',target:'La Paz',value:1},{source:'Lugar',target:'Usulután',value:1},
+    {source:'Lugar',target:'Ahuachapán',value:1},{source:'Lugar',target:'San Vicente',value:1},
+    {source:'Lugar',target:'San Miguel',value:1},{source:'Lugar',target:'Chalatenango',value:1},
+    {source:'Lugar',target:'Cuscatlán',value:1},{source:'Lugar',target:'Morazán',value:1},
+    {source:'Lugar',target:'La Unión',value:1},{source:'Lugar',target:'Cabañas',value:1},
+    {source:'Lugar',target:'Carretera a Comalapa',value:1},{source:'Lugar',target:'Carretera Panamericana; Usulután',value:1},
+    {source:'Lugar',target:'Acajutla',value:1},{source:'Lugar',target:'Atecozol',value:1},
+    {source:'Lugar',target:'carretera a Opico',value:1},{source:'Lugar',target:'Ilopango',value:1},
+    {source:'Fallecidos',target:'1 fallecido',value:1},{source:'Fallecidos',target:'2 fallecidos',value:1},
+    {source:'Fallecidos',target:'2 fallecido',value:1},{source:'Fallecidos',target:'3 fallecidos',value:1},
+    {source:'Fallecidos',target:'4 fallecidos',value:1},{source:'Fallecidos',target:'5 fallecidos',value:1},
+    {source:'Fallecidos',target:'11 fallecidos',value:1},{source:'Fallecidos',target:'15 fallecidos',value:1},
+    {source:'San Salvador',target:'1 fallecido',value:51},{source:'San Salvador',target:'2 fallecidos',value:8},
+    {source:'San Salvador',target:'4 fallecidos',value:3},{source:'San Salvador',target:'11 fallecidos',value:1},
+    {source:'San Salvador',target:'15 fallecidos',value:1},{source:'San Salvador',target:'2 fallecido',value:1},
+    {source:'San Salvador',target:'No específica',value:1},{source:'San Salvador',target:'1 lesionado',value:1},
+    {source:'San Salvador',target:'5 lesionados',value:1},
+    {source:'Santa Ana',target:'1 fallecido',value:21},{source:'Santa Ana',target:'2 fallecidos',value:2},
+    {source:'Sonsonate',target:'1 fallecido',value:19},{source:'Sonsonate',target:'2 fallecidos',value:6},{source:'Sonsonate',target:'3 fallecidos',value:2},
+    {source:'La Libertad',target:'1 fallecido',value:17},{source:'La Libertad',target:'2 fallecidos',value:1},{source:'La Libertad',target:'3 fallecidos',value:3},{source:'La Libertad',target:'Animal',value:1},
+    {source:'La libertad',target:'1 fallecido',value:1},{source:'La Liberad',target:'1 fallecido',value:1},
+    {source:'La Paz',target:'1 fallecido',value:11},{source:'La Paz',target:'3 fallecidos',value:3},
+    {source:'Usulután',target:'1 fallecido',value:12},{source:'Usulután',target:'2 fallecidos',value:3},{source:'Usulután',target:'3 fallecidos',value:1},
+    {source:'Ahuachapán',target:'1 fallecido',value:7},{source:'Ahuachapán',target:'2 fallecidos',value:2},
+    {source:'San Vicente',target:'1 fallecido',value:7},{source:'San Vicente',target:'2 fallecidos',value:1},
+    {source:'San Miguel',target:'1 fallecido',value:8},
+    {source:'Chalatenango',target:'1 fallecido',value:5},{source:'Chalatenango',target:'4 fallecidos',value:2},
+    {source:'Cuscatlán',target:'1 fallecido',value:5},{source:'Cuscatlán',target:'2 fallecidos',value:1},
+    {source:'Morazán',target:'1 fallecido',value:5},{source:'Morazán',target:'2 fallecidos',value:1},{source:'Morazán',target:'5 fallecidos',value:1},
+    {source:'La Unión',target:'1 fallecido',value:3},{source:'Cabañas',target:'1 fallecido',value:3},
+    {source:'Carretera a Comalapa',target:'1 fallecido',value:1},{source:'Carretera Panamericana; Usulután',target:'1 fallecido',value:1},
+    {source:'Acajutla',target:'1 fallecido',value:1},{source:'Atecozol',target:'1 fallecido',value:1},
+    {source:'carretera a Opico',target:'1 fallecido',value:1},{source:'Ilopango',target:'2 lesionados',value:1},
+  ];
+  document.getElementById('lc-lugar').textContent = links.length;
+  const container = document.getElementById('gc-lugar');
+  const tip = document.getElementById('gc-tip-global');
+  let hovered = null;
+  const G = ForceGraph()(container)
+    .width(container.offsetWidth).height(container.offsetHeight)
+    .backgroundColor('#0d1117').graphData({nodes, links})
+    .nodeCanvasObject((node, ctx, gs) => {
+      const col = nodeColor(node), r = Math.sqrt(Math.max(node.val,1)) * 2.2;
+      if (node === hovered) { ctx.beginPath(); ctx.arc(node.x,node.y,r+5,0,2*Math.PI); ctx.fillStyle=col+'33'; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(node.x,node.y,r,0,2*Math.PI); ctx.fillStyle=col; ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.lineWidth=0.6; ctx.stroke();
+      const fs=Math.max(11/gs,1.5), lbl=node.name.length>20?node.name.slice(0,18)+'…':node.name;
+      ctx.font=`500 ${fs}px Inter,sans-serif`; ctx.textAlign='center'; ctx.textBaseline='top';
+      ctx.shadowColor='#0d1117'; ctx.shadowBlur=3; ctx.fillStyle='rgba(255,255,255,0.88)';
+      ctx.fillText(lbl, node.x, node.y+r+2/gs); ctx.shadowBlur=0;
+    })
+    .nodePointerAreaPaint((node,color,ctx) => { const r=Math.sqrt(Math.max(node.val,1))*2.2; ctx.beginPath(); ctx.arc(node.x,node.y,r,0,2*Math.PI); ctx.fillStyle=color; ctx.fill(); })
+    .linkColor(l => { const src=typeof l.source==='object'?l.source:null, base=(src&&src.group==='lugar')?nodeColor(src):'#ffffff', a=Math.min(0.18+(l.value||1)*0.022,0.75); return base+Math.round(a*255).toString(16).padStart(2,'0'); })
+    .linkWidth(l => 0.5+Math.log((l.value||1)+1)*1.4)
+    .linkDirectionalArrowLength(8).linkDirectionalArrowRelPos(1)
+    .linkDirectionalArrowColor(l => { const src=typeof l.source==='object'?l.source:null, base=(src&&src.group==='lugar')?nodeColor(src):'#ffffff'; return base+'bb'; })
+    .linkDirectionalParticles(l => Math.min(Math.ceil((l.value||1)/8)+1,4))
+    .linkDirectionalParticleWidth(l => 1.2+Math.log((l.value||1)+1)*0.4)
+    .linkDirectionalParticleColor(l => { const src=typeof l.source==='object'?l.source:null; return (src&&src.group==='lugar')?nodeColor(src):'#ffffff'; })
+    .linkDirectionalParticleSpeed(l => 0.003+(l.value||1)*0.0004)
+    .onNodeHover(node => { hovered=node; container.style.cursor=node?'pointer':'default'; })
+    .onNodeClick(node => showInfoL(node))
+    .onBackgroundClick(() => hideInfoL())
+    .onLinkHover(link => {
+      if (link) {
+        const s=typeof link.source==='object'?link.source.name:link.source, t=typeof link.target==='object'?link.target.name:link.target;
+        tip.innerHTML=`<strong style="color:#FF6B35">${link.value}</strong> incidente(s): ${s} → ${t}`;
+        tip.style.opacity='1';
+      } else { tip.style.opacity='0'; }
+    });
+  G.d3Force('charge').strength(-600);
+  G.d3Force('link').distance(link => { const sg=typeof link.source==='object'?link.source.group:'', tg=typeof link.target==='object'?link.target.group:''; return (sg==='raiz'||tg==='raiz')?160:90; });
+  G.onEngineStop(() => G.zoomToFit(600, 60));
+  document.addEventListener('mousemove', ev => { tip.style.left=(ev.clientX+14)+'px'; tip.style.top=(ev.clientY-10)+'px'; });
+  function showInfoL(node) {
+    const p = document.getElementById('panel-lugar');
+    const nl = links.filter(l => { const s=typeof l.source==='object'?l.source.id:l.source, t=typeof l.target==='object'?l.target.id:l.target; return s===node.id||t===node.id; });
+    const tw = nl.reduce((a,l)=>a+(l.value||1),0);
+    document.getElementById('ptag-lugar').textContent = LABEL[node.group]||node.group;
+    document.getElementById('ptag-lugar').style.color  = nodeColor(node);
+    document.getElementById('pname-lugar').textContent = node.name;
+    document.getElementById('pdesc-lugar').textContent = node.desc||'Sin descripción disponible.';
+    document.getElementById('pfoot-lugar').textContent = `${nl.length} conexión(es) · ${tw} incidente(s)`;
+    p.classList.add('visible');
+    G.centerAt(node.x, node.y, 800); G.zoom(3.5, 800);
+  }
+  function hideInfoL() { document.getElementById('panel-lugar').classList.remove('visible'); }
+  document.getElementById('close-lugar').addEventListener('click', hideInfoL);
+  window.addEventListener('resize', () => G.width(container.offsetWidth).height(container.offsetHeight));
+})();
+</script>
+
+</body>
+</html>

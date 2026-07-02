@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red de factores — Siniestralidad Vial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      height: 100vh;
+      user-select: none;
+    }
+
+    #graph-container {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* ── Header ── */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(10,10,10,.95) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .header-left { pointer-events: all; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 100px;
+      color: rgba(255,255,255,.85);
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .18s ease, border-color .18s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255,255,255,.13);
+      border-color: rgba(255,255,255,.25);
+    }
+
+    .header-center { text-align: center; }
+
+    .header-center h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFC107;
+      letter-spacing: .01em;
+    }
+
+    .header-center p {
+      font-size: 11px;
+      color: rgba(255,255,255,.4);
+      margin-top: 3px;
+    }
+
+    .header-right { width: 100px; }
+
+    /* ── Badges superiores ── */
+    .stats-bar {
+      position: fixed;
+      top: 76px;
+      left: 28px;
+      z-index: 200;
+      display: flex;
+      gap: 8px;
+    }
+
+    .stat-badge {
+      background: rgba(10,10,10,.82);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 8px;
+      padding: 6px 13px;
+      font-size: 12px;
+      color: rgba(255,255,255,.55);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-badge strong {
+      color: #FFC107;
+      font-weight: 700;
+    }
+
+    /* ── Leyenda ── */
+    .legend {
+      position: fixed;
+      bottom: 32px;
+      left: 28px;
+      z-index: 200;
+      background: rgba(10,10,10,.88);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 14px;
+      padding: 16px 18px;
+      backdrop-filter: blur(14px);
+      min-width: 190px;
+    }
+
+    .legend h3 {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.35);
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 12px;
+      color: rgba(255,255,255,.75);
+    }
+
+    .legend-item:last-child { margin-bottom: 0; }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── Panel de info ── */
+    .info-panel {
+      position: fixed;
+      top: 50%;
+      right: 28px;
+      transform: translateY(-50%);
+      z-index: 200;
+      background: rgba(10,10,10,.92);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      padding: 24px;
+      width: 270px;
+      backdrop-filter: blur(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .28s ease, transform .28s ease;
+      transform: translateY(-50%) translateX(10px);
+    }
+
+    .info-panel.visible {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .info-panel__close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 26px;
+      height: 26px;
+      background: rgba(255,255,255,.07);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.5);
+      transition: background .15s ease;
+    }
+
+    .info-panel__close:hover { background: rgba(255,255,255,.14); }
+
+    .info-panel__tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      margin-bottom: 8px;
+    }
+
+    .info-panel__name {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      padding-right: 20px;
+    }
+
+    .info-panel__desc {
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: rgba(255,255,255,.6);
+    }
+
+    .info-panel__footer {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      font-size: 11px;
+      color: rgba(255,255,255,.3);
+    }
+
+    /* ── Hint de controles ── */
+    .controls-hint {
+      position: fixed;
+      bottom: 32px;
+      right: 28px;
+      z-index: 200;
+      text-align: right;
+    }
+
+    .controls-hint p {
+      font-size: 11px;
+      color: rgba(255,255,255,.22);
+      margin-bottom: 4px;
+    }
+
+    canvas { display: block; image-rendering: crisp-edges; }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-left">
+    <a href="index.html" class="back-btn">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+        <path d="M8.5 2L3.5 6.5l5 4.5" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Volver
+    </a>
+  </div>
+  <div class="header-center">
+    <h1>Red de factores viales</h1>
+    <p>El Salvador · Investigación 2026</p>
+  </div>
+  <div class="header-right"></div>
+</header>
+
+<!-- Badges -->
+<div class="stats-bar">
+  <div class="stat-badge"><strong id="node-count">18</strong> nodos</div>
+  <div class="stat-badge"><strong id="link-count">—</strong> conexiones</div>
+</div>
+
+<!-- Graph -->
+<div id="graph-container"></div>
+
+<!-- Leyenda -->
+<div class="legend">
+  <h3>Categorías</h3>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#FFC107;"></div>Actores viales
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#E91E8C;"></div>Factores culturales
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#f44336;"></div>Comportamiento de riesgo
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#607d8b;"></div>Entorno físico
+  </div>
+  <div class="legend-item">
+    <div class="legend-dot" style="background:#ffffff;"></div>Resultado central
+  </div>
+</div>
+
+<!-- Panel de info -->
+<div class="info-panel" id="info-panel">
+  <button class="info-panel__close" id="close-panel" aria-label="Cerrar">
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+      <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="info-panel__tag"  id="info-tag"></div>
+  <div class="info-panel__name" id="info-name"></div>
+  <div class="info-panel__desc" id="info-desc"></div>
+  <div class="info-panel__footer" id="info-footer"></div>
+</div>
+
+<!-- Hint -->
+<div class="controls-hint">
+  <p>Arrastrar → mover</p>
+  <p>Scroll → zoom</p>
+  <p>Click en nodo → info</p>
+</div>
+
+<!-- 2D Force Graph via CDN -->
+<script src="https://unpkg.com/force-graph@1/dist/force-graph.min.js"></script>
+<script>
+(function () {
+
+  // ── Paleta de colores ──
+  const COLOR = {
+    actor:          '#FFC107',
+    cultural:       '#E91E8C',
+    comportamiento: '#f44336',
+    entorno:        '#607d8b',
+    resultado:      '#ffffff',
+  };
+
+  const LABEL = {
+    actor:          'Actor vial',
+    cultural:       'Factor cultural',
+    comportamiento: 'Comportamiento de riesgo',
+    entorno:        'Entorno físico',
+    resultado:      'Resultado',
+  };
+
+  // ── Nodos ──
+  const nodes = [
+    { id: 0,  name: 'Siniestralidad Vial',           group: 'resultado',       val: 30,
+      desc: 'Fenómeno central que agrupa todos los accidentes con víctimas o daños en vías públicas. En El Salvador, 2026 registró 658 fallecidos y 10,397 siniestros.' },
+    { id: 1,  name: 'Conductores',                    group: 'actor',           val: 14,
+      desc: 'Actor más determinante. Conocen las normas pero las incumplen deliberadamente o las interpretan a conveniencia propia.' },
+    { id: 2,  name: 'Motociclistas',                   group: 'actor',           val: 13,
+      desc: 'Grupo de alta vulnerabilidad. Frecuente omisión de casco y uso impredecible de carriles los convierte en actores clave.' },
+    { id: 3,  name: 'Peatones',                        group: 'actor',           val: 10,
+      desc: 'Su comportamiento influye de forma significativa: cruce indebido de vías y distracción por teléfonos móviles incrementan el riesgo.' },
+    { id: 4,  name: 'Autoridades de tránsito',         group: 'actor',           val: 11,
+      desc: 'Papel regulador y disuasivo. La percepción ciudadana revela confianza limitada en su imparcialidad y consistencia.' },
+    { id: 5,  name: 'Cultura vial',                    group: 'cultural',        val: 13,
+      desc: 'Sistema de hábitos, percepciones y normas compartidas que condicionan el comportamiento en la vía pública.' },
+    { id: 6,  name: 'Imprudencia',                     group: 'cultural',        val: 11,
+      desc: 'Toma de decisiones arriesgadas de forma consciente o inconsciente en el entorno vial.' },
+    { id: 7,  name: 'Normalización del riesgo',        group: 'cultural',        val: 10,
+      desc: 'Tolerancia colectiva al peligro. La repetición de conductas riesgosas sin consecuencias los vuelve parte de la rutina.' },
+    { id: 8,  name: 'Incumplimiento de normas',        group: 'cultural',        val: 12,
+      desc: 'Violación deliberada de señales de tránsito, límites de velocidad y reglas viales. Conducta ampliamente normalizada.' },
+    { id: 9,  name: 'Percepción limitada del riesgo',  group: 'cultural',        val: 9,
+      desc: 'Subestimación de los peligros reales del tránsito. Genera conductas imprudentes por falta de conciencia vial.' },
+    { id: 10, name: 'Velocidad excesiva',               group: 'comportamiento',  val: 10,
+      desc: 'Superar los límites de velocidad es el factor de riesgo más frecuente asociado a siniestros con víctimas fatales.' },
+    { id: 11, name: 'Conducción bajo alcohol',          group: 'comportamiento',  val: 9,
+      desc: 'El consumo de alcohol altera el tiempo de reacción y la capacidad de toma de decisiones viales.' },
+    { id: 12, name: 'Distracciones al conducir',        group: 'comportamiento',  val: 9,
+      desc: 'Uso de teléfonos móviles y otras distracciones que reducen la atención en la vía de forma crítica.' },
+    { id: 13, name: 'Falta de casco / cinturón',        group: 'comportamiento',  val: 8,
+      desc: 'Omisión de equipos de protección que agravan significativamente las consecuencias de los siniestros.' },
+    { id: 14, name: 'Infraestructura deficiente',       group: 'entorno',         val: 10,
+      desc: 'Baches, vías deterioradas y ausencia de ciclovías obligan a conductores y peatones a maniobras de riesgo.' },
+    { id: 15, name: 'Señalización insuficiente',        group: 'entorno',         val: 9,
+      desc: 'Falta o deterioro de señales que desorientan a conductores y peatones, aumentando el riesgo de colisión.' },
+    { id: 16, name: 'Vías congestionadas',              group: 'entorno',         val: 8,
+      desc: 'Alta densidad vehicular que incrementa la probabilidad de colisiones y dificulta la circulación segura.' },
+    { id: 17, name: 'Factor humano',                    group: 'cultural',        val: 12,
+      desc: 'El elemento humano es responsable de más del 90% de los siniestros, según estudios de la OMS.' },
+  ];
+
+  // ── Conexiones ──
+  const links = [
+    // Actores → Resultado
+    { source: 1,  target: 0, value: 3 },
+    { source: 2,  target: 0, value: 3 },
+    { source: 3,  target: 0, value: 2 },
+    { source: 4,  target: 0, value: 2 },
+    // Cultural → Resultado
+    { source: 5,  target: 0, value: 3 },
+    { source: 8,  target: 0, value: 3 },
+    { source: 17, target: 0, value: 3 },
+    // Comportamiento → Resultado
+    { source: 10, target: 0, value: 3 },
+    { source: 11, target: 0, value: 2 },
+    { source: 12, target: 0, value: 2 },
+    // Entorno → Resultado
+    { source: 14, target: 0, value: 2 },
+    { source: 16, target: 0, value: 2 },
+    // Cultural interna
+    { source: 5,  target: 6,  value: 2 },
+    { source: 5,  target: 7,  value: 2 },
+    { source: 5,  target: 8,  value: 3 },
+    { source: 5,  target: 9,  value: 2 },
+    { source: 7,  target: 8,  value: 2 },
+    { source: 9,  target: 6,  value: 2 },
+    { source: 17, target: 5,  value: 2 },
+    { source: 17, target: 6,  value: 2 },
+    { source: 17, target: 9,  value: 2 },
+    // Cultural → Actores
+    { source: 6,  target: 1,  value: 2 },
+    { source: 6,  target: 2,  value: 2 },
+    { source: 8,  target: 1,  value: 3 },
+    { source: 8,  target: 2,  value: 2 },
+    { source: 8,  target: 3,  value: 2 },
+    { source: 9,  target: 3,  value: 2 },
+    // Comportamiento → Actores
+    { source: 10, target: 1,  value: 2 },
+    { source: 10, target: 2,  value: 2 },
+    { source: 11, target: 1,  value: 2 },
+    { source: 11, target: 2,  value: 2 },
+    { source: 12, target: 1,  value: 2 },
+    { source: 12, target: 3,  value: 2 },
+    { source: 13, target: 2,  value: 3 },
+    // Entorno → Actores
+    { source: 14, target: 1,  value: 2 },
+    { source: 14, target: 3,  value: 2 },
+    { source: 15, target: 3,  value: 2 },
+    { source: 16, target: 1,  value: 2 },
+    // Autoridades ↔ incumplimiento
+    { source: 4,  target: 8,  value: 2 },
+    { source: 4,  target: 10, value: 2 },
+    // Entorno interno
+    { source: 15, target: 14, value: 2 },
+  ];
+
+  document.getElementById('link-count').textContent = links.length;
+
+  let hoveredNode = null;
+
+  // ── Instancia 2D ──
+  const Graph = ForceGraph()(document.getElementById('graph-container'))
+    .width(window.innerWidth)
+    .height(window.innerHeight)
+    .backgroundColor('#0d1117')
+    .graphData({ nodes, links })
+
+    // ── Renderizado estilo Gephi ──
+    .nodeCanvasObject((node, ctx, globalScale) => {
+      const col = COLOR[node.group];
+      const r   = Math.sqrt(Math.max(node.val, 1)) * 2.2;
+
+      // Halo hover
+      if (node === hoveredNode) {
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r + 5, 0, 2 * Math.PI);
+        ctx.fillStyle = col + '33';
+        ctx.fill();
+      }
+
+      // Círculo
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = col;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth   = 0.6;
+      ctx.stroke();
+
+      // Etiqueta
+      const fontSize = Math.max(11 / globalScale, 1.5);
+      const label    = node.name.length > 22 ? node.name.slice(0, 20) + '…' : node.name;
+      ctx.font       = `500 ${fontSize}px Inter, sans-serif`;
+      ctx.textAlign  = 'center';
+      ctx.textBaseline = 'top';
+      ctx.shadowColor  = '#0d1117';
+      ctx.shadowBlur   = 3;
+      ctx.fillStyle    = 'rgba(255,255,255,0.88)';
+      ctx.fillText(label, node.x, node.y + r + 2 / globalScale);
+      ctx.shadowBlur   = 0;
+    })
+    .nodePointerAreaPaint((node, color, ctx) => {
+      const r = Math.sqrt(Math.max(node.val, 1)) * 2.2;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+    })
+
+    // ── Aristas ──
+    .linkColor(() => 'rgba(180,180,255,0.18)')
+    .linkWidth(l => 0.5 + l.value * 0.35)
+    .linkDirectionalArrowLength(8)
+    .linkDirectionalArrowRelPos(1)
+    .linkDirectionalArrowColor(() => 'rgba(200,200,255,0.65)')
+    .linkDirectionalParticles(2)
+    .linkDirectionalParticleWidth(l => 1.2 + l.value * 0.2)
+    .linkDirectionalParticleColor(() => 'rgba(255,193,7,0.7)')
+    .linkDirectionalParticleSpeed(0.004)
+
+    // ── Interacción ──
+    .onNodeHover(node => {
+      hoveredNode = node;
+      document.getElementById('graph-container').style.cursor = node ? 'pointer' : 'default';
+    })
+    .onNodeClick(node => showInfo(node))
+    .onBackgroundClick(() => hideInfo());
+
+  // Fuerzas
+  Graph.d3Force('charge').strength(-500);
+  Graph.d3Force('link').distance(80);
+  Graph.onEngineStop(() => Graph.zoomToFit(600, 60));
+
+  // ── Info panel ──
+  function showInfo(node) {
+    const panel = document.getElementById('info-panel');
+    const nodeLinks = links.filter(l => {
+      const sid = typeof l.source === 'object' ? l.source.id : l.source;
+      const tid = typeof l.target === 'object' ? l.target.id : l.target;
+      return sid === node.id || tid === node.id;
+    });
+
+    document.getElementById('info-tag').textContent   = LABEL[node.group];
+    document.getElementById('info-tag').style.color   = COLOR[node.group];
+    document.getElementById('info-name').textContent  = node.name;
+    document.getElementById('info-desc').textContent  = node.desc;
+    document.getElementById('info-footer').textContent = `${nodeLinks.length} conexión(es) con otros factores`;
+
+    panel.classList.add('visible');
+    Graph.centerAt(node.x, node.y, 800);
+    Graph.zoom(3.5, 800);
+  }
+
+  function hideInfo() {
+    document.getElementById('info-panel').classList.remove('visible');
+  }
+
+  document.getElementById('close-panel').addEventListener('click', hideInfo);
+
+  window.addEventListener('resize', () => {
+    Graph.width(window.innerWidth).height(window.innerHeight);
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* ── Nexa (títulos) ── */
+@font-face {
+  font-family: 'Nexa';
+  src: url('../fonts/nexa/Nexa-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nexa';
+  src: url('../fonts/nexa/Nexa-Heavy.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Renogare (navbar) ── */
+@font-face {
+  font-family: 'Renogare';
+  src: url('../fonts/renogare/Renogare-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Gontserrat (cuerpo) ── */
+@font-face {
+  font-family: 'Gontserrat';
+  src: url('../fonts/gontserrat/Gontserrat-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gontserrat';
+  src: url('../fonts/gontserrat/Gontserrat-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gontserrat';
+  src: url('../fonts/gontserrat/Gontserrat-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gontserrat';
+  src: url('../fonts/gontserrat/Gontserrat-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gontserrat';
+  src: url('../fonts/gontserrat/Gontserrat-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gontserrat';
+  src: url('../fonts/gontserrat/Gontserrat-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gontserrat';
+  src: url('../fonts/gontserrat/Gontserrat-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capítulo 3 — Necesidades del entorno vial | Factores culturales y siniestralidad vial</title>
+  <meta name="description" content="Capítulo 3 de la investigación: cómo se distribuye la inversión pública en infraestructura vial en El Salvador y qué instituciones concentran esos recursos." />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/main.css" />
+
+  <style>
+    /* Video de cierre del capítulo (mismo clip que la portada) */
+    .chapter__figure video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     PORTADA — VIDEO A PANTALLA COMPLETA
+════════════════════════════════════════════ -->
+<section id="portada" class="video-hero">
+  <video
+    class="video-hero__video"
+    src="assets/video portada.mp4"
+    autoplay
+    muted
+    loop
+    playsinline
+    disablepictureinpicture
+    preload="auto"
+    aria-hidden="true"
+  ></video>
+
+  <div class="video-hero__overlay" aria-hidden="true"></div>
+
+  <div class="video-hero__content">
+    <h1 class="video-hero__title">Necesidades<br>del entorno vial</h1>
+    <p class="video-hero__byline">Capítulo 3 · El entorno vial y las prioridades de inversión pública</p>
+  </div>
+
+  <a href="#capitulo3" class="video-hero__scroll">
+    <span class="video-hero__scroll-text">Desliza para continuar</span>
+    <svg class="video-hero__scroll-arrow" viewBox="0 0 24 12" fill="none" aria-hidden="true">
+      <path d="M2 2l10 8 10-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </a>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════ -->
+<header class="navbar navbar--hidden" id="navbar">
+  <div class="navbar__inner">
+
+    <!-- Logo -->
+    <a href="index.html" class="navbar__logo">
+      <svg class="navbar__logo-icon" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo">
+        <!-- Cono de tráfico -->
+        <polygon points="20,2 34,38 6,38" fill="#111" />
+        <rect x="4" y="38" width="32" height="4" rx="2" fill="#111" />
+        <rect x="10" y="18" width="20" height="4" rx="2" fill="white" opacity=".7" />
+        <rect x="13" y="28" width="14" height="3" rx="1.5" fill="white" opacity=".5" />
+      </svg>
+      <span class="navbar__logo-text">Factores culturales y siniestralidad vial</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="navbar__nav" aria-label="Navegación principal">
+
+      <!-- Capítulos -->
+      <div class="nav-item">
+        <a href="index.html#capitulos" class="nav-item__link">
+          Capítulos
+          <svg class="nav-item__arrow" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="index.html#capitulo1" class="dropdown__link" role="menuitem">Capítulo 1</a>
+          <a href="capitulo2.html" class="dropdown__link" role="menuitem">Capítulo 2</a>
+          <a href="capitulo3.html" class="dropdown__link" role="menuitem">Capítulo 3</a>
+        </div>
+      </div>
+
+      <!-- Hallazgos -->
+      <div class="nav-item">
+        <a href="index.html#hallazgos" class="nav-item__link">
+          Hallazgos
+          <svg class="nav-item__arrow" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="index.html#hallazgos" class="dropdown__link" role="menuitem">Conclusiones</a>
+          <a href="index.html#hallazgos" class="dropdown__link" role="menuitem">Recomendaciones</a>
+        </div>
+      </div>
+
+      <!-- Investigadores -->
+      <div class="nav-item">
+        <a href="index.html#investigadores" class="nav-item__link">
+          Investigadores
+          <svg class="nav-item__arrow" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="index.html#investigadores" class="dropdown__link" role="menuitem">Sobre nosotros</a>
+        </div>
+      </div>
+
+      <div class="navbar__separator" aria-hidden="true"></div>
+
+      <div class="nav-item">
+        <a href="videos.html" target="_blank" rel="noopener" class="nav-item__link">Videos</a>
+      </div>
+
+      <div class="nav-item">
+        <a href="index.html#podcast" class="nav-item__link">Pódcast</a>
+      </div>
+
+      <div class="nav-item">
+        <a href="index.html#grafos" class="nav-item__link nav-item__link--highlight">
+          Redes
+          <svg class="nav-item__arrow" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+            <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <div class="dropdown" role="menu">
+          <a href="#grafo-presupuesto-infraestructura" class="dropdown__link" role="menuitem">Presupuesto de infraestructura</a>
+          <a href="#grafo-presupuesto-instituciones" class="dropdown__link" role="menuitem">Presupuesto por institución</a>
+          <a href="index.html#grafo-red" class="dropdown__link" role="menuitem">Red de factores</a>
+          <a href="index.html#grafo-victimas" class="dropdown__link" role="menuitem">Red de víctimas</a>
+          <a href="index.html#grafo-lugar" class="dropdown__link" role="menuitem">Lugar – Fallecidos</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Search -->
+    <button class="navbar__search" aria-label="Buscar">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <!-- Hamburger -->
+    <button class="navbar__hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Dashed border -->
+<div class="navbar-dashed navbar-dashed--hidden" aria-hidden="true"></div>
+
+<!-- Mobile menu -->
+<nav class="navbar__mobile-menu" aria-label="Menú móvil">
+  <a href="index.html" class="mobile-nav-link">Inicio</a>
+  <div>
+    <a href="index.html#capitulos" class="mobile-nav-link">Capítulos</a>
+    <div class="mobile-nav-sub">
+      <a href="index.html#capitulo1">Capítulo 1</a>
+      <a href="capitulo2.html">Capítulo 2</a>
+      <a href="capitulo3.html">Capítulo 3</a>
+    </div>
+  </div>
+  <div>
+    <a href="index.html#hallazgos" class="mobile-nav-link">Hallazgos</a>
+    <div class="mobile-nav-sub">
+      <a href="index.html#hallazgos">Conclusiones</a>
+      <a href="index.html#hallazgos">Recomendaciones</a>
+    </div>
+  </div>
+  <div>
+    <a href="index.html#investigadores" class="mobile-nav-link">Investigadores</a>
+    <div class="mobile-nav-sub">
+      <a href="index.html#investigadores">Sobre nosotros</a>
+    </div>
+  </div>
+  <a href="videos.html" target="_blank" rel="noopener" class="mobile-nav-link">Videos</a>
+  <a href="index.html#podcast" class="mobile-nav-link">Pódcast</a>
+  <div>
+    <a href="index.html#grafos" class="mobile-nav-link mobile-nav-link--highlight">Redes interactivas</a>
+    <div class="mobile-nav-sub">
+      <a href="#grafo-presupuesto-infraestructura">Presupuesto de infraestructura</a>
+      <a href="#grafo-presupuesto-instituciones">Presupuesto por institución</a>
+      <a href="index.html#grafo-red">Red de factores</a>
+      <a href="index.html#grafo-victimas">Red de víctimas</a>
+      <a href="index.html#grafo-lugar">Lugar – Fallecidos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     CAPÍTULO 3 — NECESIDADES DEL ENTORNO VIAL
+════════════════════════════════════════════ -->
+<section id="capitulo3" class="chapter">
+
+  <!-- Contenido -->
+  <div class="container chapter__content">
+    <h2 class="chapter__title">Necesidades del entorno vial</h2>
+    <div class="chapter__body">
+      <p class="chapter__lede">
+        Además de las decisiones que toman quienes utilizan las vías, la seguridad vial también
+        está condicionada por las características del entorno y las prioridades de inversión
+        pública. Este capítulo explora esas necesidades mediante el análisis de datos
+        presupuestarios y del discurso digital.
+      </p>
+
+      <p>
+        La infraestructura vial constituye uno de los principales instrumentos con los que cuenta
+        el Estado para reducir los riesgos asociados a la movilidad. La construcción, adecuación y
+        mantenimiento de espacios destinados a peatones y conductores no solo facilitan el
+        desplazamiento cotidiano, sino que también contribuyen a prevenir situaciones de riesgo y
+        a promover una convivencia más segura dentro del espacio vial.
+      </p>
+
+      <div class="chapter-question chapter-question--pink">
+        <h3 class="chapter-question__title">¿Hacia dónde se dirige la inversión en infraestructura vial?</h3>
+        <p>
+          A través del análisis de presupuestos de dependencias estatales, se logró determinar
+          que entre 2020 y 2025, el presupuesto del Ministerio de Obras Públicas y de Transporte
+          muestra dos comportamientos distintos. Mientras la inversión total en infraestructura
+          mantuvo una tendencia de crecimiento, los recursos asignados al programa Atención de
+          Infraestructura Socio-Económica y Riesgo disminuyeron de forma considerable a partir de
+          2022.
+        </p>
+      </div>
+
+      <!-- ─── Grafo 1: Asignación presupuestaria — Flourish ─── -->
+      <div class="chapter__figure">
+        <div class="grafo-card" id="grafo-presupuesto-infraestructura">
+          <div class="grafo-card__header">
+            <div class="grafo-card__avatar" style="background:rgba(255,107,53,.12);">
+              <svg width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <rect x="4" y="28" width="6" height="12" rx="2" fill="#FF6B35"/>
+                <rect x="14" y="18" width="6" height="22" rx="2" fill="#FF6B35" opacity=".8"/>
+                <rect x="24" y="10" width="6" height="30" rx="2" fill="#FF6B35" opacity=".9"/>
+                <rect x="34" y="22" width="6" height="18" rx="2" fill="#FF6B35" opacity=".7"/>
+              </svg>
+            </div>
+            <div class="grafo-card__meta">
+              <div class="grafo-card__org">Asignación presupuestaria — Flourish</div>
+              <div class="grafo-card__subtitle">MOPT · Infraestructura total vs. Atención de Infraestructura Socio-Económica y Riesgo · 2020–2025</div>
+            </div>
+            <a href="https://public.flourish.studio/visualisation/29567403/" class="grafo-card__expand" target="_blank" rel="noopener">
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+                <path d="M2 9L9 2M9 2H4M9 2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Ver en Flourish
+            </a>
+          </div>
+
+          <div class="grafo-card__body">
+            Comparación entre la inversión total en infraestructura del Ministerio de Obras
+            Públicas y de Transporte y el presupuesto asignado al programa Atención de
+            Infraestructura Socio-Económica y Riesgo entre 2020 y 2025.
+          </div>
+
+          <div class="grafo-card__graph-wrapper grafo-card__graph-wrapper--iframe">
+            <iframe
+              src="https://flo.uri.sh/visualisation/29567403/embed"
+              title="Asignación presupuestaria · Flourish"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="grafo-card__footer">
+            <div class="grafo-card__stats">
+              <span class="grafo-card__stat" style="color:rgba(255,255,255,.25);">Flourish Studio</span>
+            </div>
+            <a href="https://public.flourish.studio/visualisation/29567403/" class="grafo-card__fullscreen" target="_blank" rel="noopener">
+              Abrir en Flourish →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        La comparación entre ambos rubros evidencia que el incremento de la inversión pública no
+        se distribuyó de manera homogénea. Durante los primeros dos años del período analizado, el
+        programa de Atención de Infraestructura Socio-Económica y Riesgo recibió asignaciones
+        superiores a los 370 millones de dólares. Sin embargo, desde 2022 el presupuesto se redujo
+        hasta estabilizarse alrededor de los 45 millones de dólares anuales, mientras la inversión
+        total en infraestructura continuó creciendo.
+      </p>
+
+      <p>
+        Esta diferencia sugiere un cambio en las prioridades de inversión del ministerio. Aunque
+        el presupuesto destinado a infraestructura aumentó durante el período analizado, los
+        recursos orientados a obras de mitigación y adecuación del entorno vial perdieron peso
+        relativo dentro del gasto público. Esto plantea interrogantes sobre el lugar que ocupan
+        intervenciones como pasarelas, aceras, señalización u otras obras destinadas a mejorar las
+        condiciones de seguridad para los usuarios de las vías.
+      </p>
+
+      <p>
+        Este hallazgo permite inferir que el fortalecimiento de la infraestructura vial no depende
+        únicamente del incremento del presupuesto público, sino también de la forma en que estos
+        recursos son distribuidos entre los distintos programas de inversión. La reducción
+        observada en el programa de Atención de Infraestructura Socio-Económica y Riesgo evidencia
+        la necesidad de analizar no solo cuánto se invierte, sino también hacia qué tipo de obras
+        se orientan esos recursos.
+      </p>
+
+      <div class="chapter-question chapter-question--green">
+        <h3 class="chapter-question__title">¿Quién concentra los recursos destinados al sistema vial?</h3>
+        <p>
+          Las necesidades del entorno vial no dependen únicamente del monto de recursos asignados
+          al sector transporte, sino también de la institución encargada de administrarlos.
+          Analizar cómo se distribuye el presupuesto entre las principales entidades vinculadas a
+          la movilidad permite identificar quién concentra la capacidad de decisión sobre las
+          inversiones destinadas a la infraestructura y la seguridad vial.
+        </p>
+      </div>
+
+      <!-- ─── Grafo 2: Asignación presupuestaria por institución — Flourish ─── -->
+      <div class="chapter__figure">
+        <div class="grafo-card" id="grafo-presupuesto-instituciones">
+          <div class="grafo-card__header">
+            <div class="grafo-card__avatar" style="background:rgba(45,156,219,.12);">
+              <svg width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <path d="M6 36V16l16-10 16 10v20" stroke="#2D9CDB" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+                <rect x="14" y="22" width="5" height="14" fill="#2D9CDB" opacity=".85"/>
+                <rect x="19.5" y="18" width="5" height="18" fill="#2D9CDB"/>
+                <rect x="25" y="26" width="5" height="10" fill="#2D9CDB" opacity=".6"/>
+              </svg>
+            </div>
+            <div class="grafo-card__meta">
+              <div class="grafo-card__org">Asignación presupuestaria por institución — Flourish</div>
+              <div class="grafo-card__subtitle">MOPT, FOVIAL y VMT · Distribución del presupuesto del sector transporte</div>
+            </div>
+            <a href="https://public.flourish.studio/visualisation/29567443/" class="grafo-card__expand" target="_blank" rel="noopener">
+              <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+                <path d="M2 9L9 2M9 2H4M9 2v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Ver en Flourish
+            </a>
+          </div>
+
+          <div class="grafo-card__body">
+            Distribución del presupuesto del sector transporte entre el Ministerio de Obras
+            Públicas y de Transporte (MOPT), el Fondo de Conservación Vial (FOVIAL) y el
+            Viceministerio de Transporte (VMT) durante el período analizado.
+          </div>
+
+          <div class="grafo-card__graph-wrapper grafo-card__graph-wrapper--iframe">
+            <iframe
+              src="https://flo.uri.sh/visualisation/29567443/embed"
+              title="Asignación presupuestaria por institución · Flourish"
+              allowfullscreen
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="grafo-card__footer">
+            <div class="grafo-card__stats">
+              <span class="grafo-card__stat" style="color:rgba(255,255,255,.25);">Flourish Studio</span>
+            </div>
+            <a href="https://public.flourish.studio/visualisation/29567443/" class="grafo-card__fullscreen" target="_blank" rel="noopener">
+              Abrir en Flourish →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        Durante el período analizado, el Ministerio de Obras Públicas y de Transporte (MOPT)
+        concentró la mayor parte de los recursos destinados al sector transporte. Aunque el Fondo
+        de Conservación Vial (FOVIAL) y el Viceministerio de Transporte (VMT) también recibieron
+        asignaciones presupuestarias, estas fueron considerablemente menores en comparación con el
+        presupuesto administrado por el ministerio.
+      </p>
+
+      <p>
+        A pesar de mantener la asignación más alta durante todo el período, el presupuesto del
+        MOPT presentó variaciones entre los distintos ejercicios fiscales. En contraste, FOVIAL
+        registró un comportamiento relativamente estable, mientras que el VMT experimentó una
+        reducción importante después de 2020 y una recuperación progresiva en los años
+        posteriores. Esta distribución evidencia que las principales decisiones sobre inversión en
+        infraestructura vial continúan concentrándose en una sola institución.
+      </p>
+
+      <p>
+        Este hallazgo permite inferir que la concentración de los recursos en el MOPT también
+        concentra la responsabilidad sobre las prioridades de inversión en infraestructura vial.
+        En ese contexto, la forma en que el ministerio distribuye su presupuesto adquiere un papel
+        determinante para responder a las necesidades del entorno vial. En conjunto con el
+        hallazgo anterior, estos datos plantean la posibilidad de que la priorización de
+        determinados proyectos limite la atención de intervenciones específicas orientadas a
+        mejorar las condiciones cotidianas de seguridad y movilidad demandadas por la población.
+      </p>
+
+      <h3>Al final de la vía</h3>
+
+      <p>
+        La siniestralidad vial constituye un fenómeno complejo que no puede explicarse a partir de
+        un único factor. Los datos analizados muestran que las percepciones ciudadanas, las
+        prácticas culturales, las prioridades institucionales y las condiciones del entorno vial
+        convergen en la construcción cotidiana del riesgo. Cada una de estas dimensiones aporta
+        una parte de la explicación, pero ninguna resulta suficiente por sí sola para comprender
+        un problema que involucra decisiones individuales, infraestructura y políticas públicas.
+      </p>
+
+      <p>
+        A lo largo de esta investigación fue posible identificar que los conductores ocupan un
+        lugar central dentro de las narrativas sobre la siniestralidad vial. Tanto en las
+        entrevistas como en el discurso digital, este actor concentra la mayor parte de las
+        responsabilidades, comportamientos y explicaciones asociadas al riesgo. Sin embargo, la
+        investigación también evidenció que otros actores, como los usuarios del transporte
+        público, permanecen menos visibles dentro de estas conversaciones, pese a formar parte
+        cotidiana de la movilidad urbana.
+      </p>
+
+      <p>
+        El análisis permitió observar, además, que la cultura vial trasciende el conocimiento de
+        las normas de tránsito. Actitudes como la normalización de conductas de riesgo, la
+        agresividad al conducir o la falta de empatía aparecen de manera recurrente en los
+        discursos analizados, lo que sugiere que la seguridad vial también depende de las formas
+        en que las personas interpretan y experimentan el espacio compartido.
+      </p>
+
+      <p>
+        Finalmente, los datos presupuestarios muestran que las condiciones del entorno constituyen
+        otra dimensión indispensable para comprender la siniestralidad vial. La distribución de
+        los recursos públicos y las prioridades de inversión en infraestructura influyen en las
+        posibilidades de construir espacios más seguros para quienes transitan diariamente por las
+        vías salvadoreñas. En consecuencia, la prevención de los siniestros no recae
+        exclusivamente sobre quienes conducen o caminan, sino también sobre las decisiones
+        institucionales que configuran el entorno donde ocurre la movilidad.
+      </p>
+
+      <p>
+        Más que señalar responsables únicos, esta investigación pone de manifiesto que la
+        seguridad vial es el resultado de una interacción permanente entre personas, instituciones
+        e infraestructura. Comprender esa relación constituye un paso necesario para promover una
+        movilidad más segura, inclusiva y sostenible en El Salvador.
+      </p>
+
+      <p>
+        Cada viaje comienza con una decisión: cruzar una calle, subir a un autobús, conducir hacia
+        el trabajo o regresar a casa. En esos recorridos cotidianos confluyen normas,
+        comportamientos, infraestructura y decisiones públicas que rara vez son percibidas como
+        parte de un mismo problema. Sin embargo, es precisamente en esa interacción donde se
+        construye —o se compromete— la seguridad vial.
+      </p>
+
+      <p>
+        Las cifras, los testimonios y las conversaciones analizadas a lo largo de esta
+        investigación muestran que la siniestralidad vial no es únicamente el resultado de un
+        instante de descuido. Es también el reflejo de las prioridades que orientan la inversión
+        pública, de las prácticas que se normalizan en las calles y de la forma en que la sociedad
+        comprende a quienes comparten el espacio vial.
+      </p>
+
+      <p>
+        Mientras esas dimensiones continúen abordándose de manera aislada, los siniestros seguirán
+        interpretándose como hechos individuales más que como un desafío colectivo. Entender cómo
+        interactúan personas, instituciones y entorno constituye, quizá, el primer paso para
+        transformar la movilidad y avanzar hacia vías más seguras para todos.
+      </p>
+
+      <figure class="chapter__figure">
+        <video
+          src="assets/video portada.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          disablepictureinpicture
+          preload="none"
+          aria-hidden="true"
+        ></video>
+      </figure>
+
+      <div class="chapter__next">
+        <a href="capitulo2.html" class="hero__cta">
+          Volver al capítulo 2
+          <svg class="hero__cta-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 7l-5 3 5 3V7z" fill="currentColor"/>
+          </svg>
+        </a>
+        <a href="index.html" class="hero__cta">
+          Ir al inicio
+          <svg class="hero__cta-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="9" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 7l5 3-5 3V7z" fill="currentColor"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <p>© 2026 Factores culturales y siniestralidad vial · Investigación académica · El Salvador</p>
+  </div>
+</footer>
+
+<!-- Scroll-to-top -->
+<button class="scroll-top" aria-label="Volver al inicio">
+  <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M10 15V5M5 10l5-5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<!-- ── Scripts ── -->
+<!-- GSAP CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- App scripts -->
+<script src="js/navbar.js"></script>
+<script src="js/animations-cap3.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red Lugar–Fallecidos — Siniestralidad Vial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      height: 100vh;
+      user-select: none;
+    }
+
+    #graph-container { width: 100vw; height: 100vh; }
+
+    /* ── Header ── */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 20px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(10,10,10,.95) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .header-left { pointer-events: all; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 18px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+      border-radius: 100px; color: rgba(255,255,255,.85);
+      font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif;
+      text-decoration: none; cursor: pointer;
+      transition: background .18s, border-color .18s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.25); }
+
+    .header-center { text-align: center; }
+    .header-center h1 { font-size: 16px; font-weight: 700; color: #FF6B35; letter-spacing: .01em; }
+    .header-center p  { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 3px; }
+    .header-right { width: 100px; }
+
+    /* ── Badges ── */
+    .stats-bar {
+      position: fixed; top: 76px; left: 28px; z-index: 200;
+      display: flex; gap: 8px;
+    }
+    .stat-badge {
+      background: rgba(10,10,10,.82); border: 1px solid rgba(255,255,255,.09);
+      border-radius: 8px; padding: 6px 13px; font-size: 12px;
+      color: rgba(255,255,255,.55); backdrop-filter: blur(10px);
+    }
+    .stat-badge strong { color: #FF6B35; font-weight: 700; }
+
+    /* ── Leyenda ── */
+    .legend {
+      position: fixed; bottom: 32px; left: 28px; z-index: 200;
+      background: rgba(10,10,10,.90); border: 1px solid rgba(255,255,255,.09);
+      border-radius: 14px; padding: 16px 18px; backdrop-filter: blur(14px);
+      min-width: 220px; max-height: calc(100vh - 140px);
+      overflow-y: auto;
+    }
+    .legend::-webkit-scrollbar { width: 4px; }
+    .legend::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
+
+    .legend h3 {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: rgba(255,255,255,.35); margin-bottom: 10px;
+    }
+    .legend-section { margin-bottom: 12px; }
+    .legend-section-title {
+      font-size: 9px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: .08em; color: rgba(255,255,255,.22); margin-bottom: 7px;
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: 9px;
+      margin-bottom: 6px; font-size: 11.5px; color: rgba(255,255,255,.75);
+    }
+    .legend-item:last-child { margin-bottom: 0; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .legend-divider {
+      border: none; border-top: 1px solid rgba(255,255,255,.07);
+      margin: 10px 0;
+    }
+
+    /* ── Panel de info ── */
+    .info-panel {
+      position: fixed; top: 50%; right: 28px;
+      transform: translateY(-50%) translateX(10px);
+      z-index: 200;
+      background: rgba(10,10,10,.92); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px; padding: 24px; width: 270px;
+      backdrop-filter: blur(16px);
+      opacity: 0; pointer-events: none;
+      transition: opacity .28s, transform .28s;
+    }
+    .info-panel.visible {
+      opacity: 1; pointer-events: all;
+      transform: translateY(-50%) translateX(0);
+    }
+    .info-panel__close {
+      position: absolute; top: 14px; right: 14px;
+      width: 26px; height: 26px; background: rgba(255,255,255,.07);
+      border: none; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.5); transition: background .15s;
+    }
+    .info-panel__close:hover { background: rgba(255,255,255,.14); }
+    .info-panel__tag  { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 8px; }
+    .info-panel__name { font-size: 20px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; padding-right: 20px; }
+    .info-panel__desc { font-size: 12.5px; line-height: 1.75; color: rgba(255,255,255,.6); }
+    .info-panel__footer {
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      font-size: 11px; color: rgba(255,255,255,.3);
+    }
+
+    /* ── Hint ── */
+    .controls-hint {
+      position: fixed; top: 76px; right: 28px; z-index: 200; text-align: right;
+    }
+    .controls-hint p { font-size: 11px; color: rgba(255,255,255,.22); margin-bottom: 4px; }
+
+  /* ── Gephi-like label override ── */
+  canvas { image-rendering: crisp-edges; }
+
+    /* ── Tooltip arista ── */
+    .link-tip {
+      position: fixed; z-index: 300; pointer-events: none;
+      background: rgba(10,10,10,.95); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px; padding: 9px 14px; font-size: 12px; line-height: 1.6;
+      opacity: 0; transition: opacity .15s; white-space: nowrap;
+    }
+    .link-tip strong { color: #FF6B35; }
+
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <a href="index.html" class="back-btn">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+        <path d="M8.5 2L3.5 6.5l5 4.5" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Volver
+    </a>
+  </div>
+  <div class="header-center">
+    <h1>Red Lugar – Fallecidos</h1>
+    <p>El Salvador · Departamento / lugar de accidente vs. fallecidos · grosor = frecuencia</p>
+  </div>
+  <div class="header-right"></div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-badge"><strong id="node-count">—</strong> nodos</div>
+  <div class="stat-badge"><strong id="link-count">—</strong> conexiones</div>
+</div>
+
+<div class="controls-hint">
+  <p>Arrastrar → mover</p>
+  <p>Scroll → zoom</p>
+  <p>Click nodo → info</p>
+  <p>Hover línea → detalle</p>
+</div>
+
+<div id="graph-container"></div>
+
+<!-- Leyenda -->
+<div class="legend">
+  <h3>Simbología</h3>
+
+  <div class="legend-section">
+    <div class="legend-section-title">Departamentos / Lugares</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#E91E8C;"></div>San Salvador</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#FFC107;"></div>Santa Ana</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4CAF50;"></div>Sonsonate</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#F44336;"></div>La Libertad</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#2196F3;"></div>La Paz</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#FF5722;"></div>Usulután</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#AB47BC;"></div>Ahuachapán</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#00BCD4;"></div>San Vicente</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#795548;"></div>San Miguel</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#607D8B;"></div>Chalatenango</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#FF9800;"></div>Cuscatlán</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#009688;"></div>Morazán</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#5C6BC0;"></div>La Unión</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#8BC34A;"></div>Cabañas</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#B0BEC5;"></div>Otras vías</div>
+  </div>
+
+  <hr class="legend-divider"/>
+
+  <div class="legend-section">
+    <div class="legend-section-title">N° Fallecidos</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#FF6B35;"></div>Conteo de fallecidos</div>
+  </div>
+</div>
+
+<div class="link-tip" id="link-tip"></div>
+
+<div class="info-panel" id="info-panel">
+  <button class="info-panel__close" id="close-panel" aria-label="Cerrar">
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+      <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="info-panel__tag"  id="info-tag"></div>
+  <div class="info-panel__name" id="info-name"></div>
+  <div class="info-panel__desc" id="info-desc"></div>
+  <div class="info-panel__footer" id="info-footer"></div>
+</div>
+
+<script src="https://unpkg.com/force-graph@1/dist/force-graph.min.js"></script>
+<script>
+(function () {
+
+  // ── Paleta por lugar ──
+  const LUGAR_COLOR = {
+    'San Salvador':                         '#E91E8C',
+    'Santa Ana':                            '#FFC107',
+    'Sonsonate':                            '#4CAF50',
+    'La Libertad':                          '#F44336',
+    'La Paz':                               '#2196F3',
+    'Usulután':                             '#FF5722',
+    'Ahuachapán':                           '#AB47BC',
+    'San Vicente':                          '#00BCD4',
+    'San Miguel':                           '#795548',
+    'Chalatenango':                         '#607D8B',
+    'Cuscatlán':                            '#FF9800',
+    'Morazán':                              '#009688',
+    'La Unión':                             '#5C6BC0',
+    'Cabañas':                              '#8BC34A',
+    'Carretera a Comalapa':                 '#B0BEC5',
+    'Carretera Panamericana; Usulután':     '#78909C',
+    'Acajutla':                             '#FFCC02',
+    'Atecozol':                             '#F06292',
+    'carretera a Opico':                    '#A5D6A7',
+    'Ilopango':                             '#80DEEA',
+  };
+
+  const COLOR = {
+    raiz:       '#ffffff',
+    fallecidos: '#FF6B35',
+    especial:   '#FFC107',
+    lesionados: '#00F2E6',
+  };
+
+  const LABEL = {
+    raiz:       'Nodo raíz',
+    lugar:      'Lugar del accidente',
+    fallecidos: 'N° de fallecidos',
+    especial:   'Tipo especial',
+    lesionados: 'N° de lesionados',
+  };
+
+  const nodeColor = n => {
+    if (n.group === 'lugar')      return LUGAR_COLOR[n.name] || '#B0BEC5';
+    if (n.group === 'raiz')       return COLOR.raiz;
+    if (n.group === 'fallecidos') return COLOR.fallecidos;
+    if (n.group === 'especial')   return COLOR.especial;
+    if (n.group === 'lesionados') return COLOR.lesionados;
+    return '#aaa';
+  };
+
+  // ── 37 nodos exactos del archivo Gephi ──
+  const nodes = [
+    // Nodos raíz (presentes en el Gephi)
+    { id: 'Lugar',      name: 'Lugar',      group: 'raiz', val: 26,
+      desc: 'Nodo raíz que agrupa todos los departamentos y lugares donde ocurrieron los siniestros.' },
+    { id: 'Fallecidos', name: 'Fallecidos', group: 'raiz', val: 26,
+      desc: 'Nodo raíz que agrupa los distintos conteos de fallecidos registrados por incidente.' },
+
+    // Lugares / Departamentos
+    { id: 'San Salvador',                    name: 'San Salvador',                    group: 'lugar',      val: 28,
+      desc: '51 incidentes con 1 fallecido, 8 con 2, 3 con 4, 1 con 11 y 1 con 15 fallecidos.' },
+    { id: 'Santa Ana',                        name: 'Santa Ana',                        group: 'lugar',      val: 18,
+      desc: '21 incidentes con 1 fallecido y 2 con 2 fallecidos.' },
+    { id: 'Sonsonate',                        name: 'Sonsonate',                        group: 'lugar',      val: 18,
+      desc: '19 incidentes con 1 fallecido, 6 con 2 y 2 con 3 fallecidos.' },
+    { id: 'La Libertad',                      name: 'La Libertad',                      group: 'lugar',      val: 17,
+      desc: '17 incidentes con 1 fallecido, 1 con 2 y 3 con 3 fallecidos.' },
+    { id: 'La libertad',                      name: 'La libertad',                      group: 'lugar',      val: 9,
+      desc: 'Registro con variante de escritura (l minúscula). Dato original del archivo.' },
+    { id: 'La Liberad',                       name: 'La Liberad',                       group: 'lugar',      val: 9,
+      desc: 'Registro con error tipográfico (sin "t"). Dato original del archivo.' },
+    { id: 'La Paz',                           name: 'La Paz',                           group: 'lugar',      val: 15,
+      desc: '11 incidentes con 1 fallecido y 3 con 3 fallecidos.' },
+    { id: 'Usulután',                         name: 'Usulután',                         group: 'lugar',      val: 15,
+      desc: '12 incidentes con 1 fallecido, 3 con 2 y 1 con 3 fallecidos.' },
+    { id: 'Ahuachapán',                       name: 'Ahuachapán',                       group: 'lugar',      val: 13,
+      desc: '7 incidentes con 1 fallecido y 2 con 2 fallecidos.' },
+    { id: 'San Vicente',                      name: 'San Vicente',                      group: 'lugar',      val: 13,
+      desc: '7 incidentes con 1 fallecido y 1 con 2 fallecidos.' },
+    { id: 'San Miguel',                       name: 'San Miguel',                       group: 'lugar',      val: 12,
+      desc: '8 incidentes con 1 fallecido.' },
+    { id: 'Chalatenango',                     name: 'Chalatenango',                     group: 'lugar',      val: 12,
+      desc: '5 incidentes con 1 fallecido y 2 con 4 fallecidos.' },
+    { id: 'Cuscatlán',                        name: 'Cuscatlán',                        group: 'lugar',      val: 11,
+      desc: '5 incidentes con 1 fallecido y 1 con 2 fallecidos.' },
+    { id: 'Morazán',                          name: 'Morazán',                          group: 'lugar',      val: 11,
+      desc: '5 incidentes con 1 fallecido, 1 con 2 y 1 con 5 fallecidos.' },
+    { id: 'La Unión',                         name: 'La Unión',                         group: 'lugar',      val: 9,
+      desc: '3 incidentes con 1 fallecido.' },
+    { id: 'Cabañas',                          name: 'Cabañas',                          group: 'lugar',      val: 9,
+      desc: '3 incidentes con 1 fallecido.' },
+    { id: 'Carretera a Comalapa',             name: 'Carretera a Comalapa',             group: 'lugar',      val: 7,
+      desc: '1 incidente con 1 fallecido.' },
+    { id: 'Carretera Panamericana; Usulután', name: 'Carretera Panamericana; Usulután', group: 'lugar',      val: 7,
+      desc: '1 incidente con 1 fallecido.' },
+    { id: 'Acajutla',                         name: 'Acajutla',                         group: 'lugar',      val: 7,
+      desc: '1 incidente con 1 fallecido.' },
+    { id: 'Atecozol',                         name: 'Atecozol',                         group: 'lugar',      val: 7,
+      desc: '1 incidente con 1 fallecido.' },
+    { id: 'carretera a Opico',                name: 'carretera a Opico',                group: 'lugar',      val: 7,
+      desc: '1 incidente con 1 fallecido.' },
+    { id: 'Ilopango',                         name: 'Ilopango',                         group: 'lugar',      val: 7,
+      desc: '1 incidente con 2 lesionados registrado en Ilopango.' },
+
+    // Conteos de fallecidos
+    { id: '1 fallecido',   name: '1 fallecido',   group: 'fallecidos', val: 26,
+      desc: 'El resultado más frecuente. Presente en todos los departamentos.' },
+    { id: '2 fallecidos',  name: '2 fallecidos',  group: 'fallecidos', val: 18,
+      desc: 'Segundo resultado más común. Registrado en 8 lugares distintos.' },
+    { id: '2 fallecido',   name: '2 fallecido',   group: 'fallecidos', val: 9,
+      desc: 'Variante tipográfica de "2 fallecidos". Dato original del archivo Gephi.' },
+    { id: '3 fallecidos',  name: '3 fallecidos',  group: 'fallecidos', val: 14,
+      desc: 'Registrado en La Paz (3), Sonsonate (2), La Libertad (3) y Usulután (1).' },
+    { id: '4 fallecidos',  name: '4 fallecidos',  group: 'fallecidos', val: 12,
+      desc: 'Registrado en San Salvador (3) y Chalatenango (2).' },
+    { id: '5 fallecidos',  name: '5 fallecidos',  group: 'fallecidos', val: 10,
+      desc: '1 incidente en Morazán con 5 fallecidos.' },
+    { id: '11 fallecidos', name: '11 fallecidos', group: 'fallecidos', val: 10,
+      desc: '1 incidente en San Salvador con 11 fallecidos.' },
+    { id: '15 fallecidos', name: '15 fallecidos', group: 'fallecidos', val: 10,
+      desc: 'El caso más grave: 1 incidente en San Salvador con 15 fallecidos.' },
+
+    // Especiales / Lesionados
+    { id: 'Animal',       name: 'Animal',       group: 'especial',   val: 9,
+      desc: 'Incidente donde un animal fue causante o involucrado. Vinculado a La Libertad.' },
+    { id: 'No específica', name: 'No específica', group: 'especial',  val: 9,
+      desc: 'Causa no especificada en el registro hemerográfico. Vinculado a San Salvador.' },
+    { id: '1 lesionado',  name: '1 lesionado',  group: 'lesionados', val: 7,
+      desc: '1 incidente en San Salvador registrado con 1 lesionado, sin fallecidos.' },
+    { id: '2 lesionados', name: '2 lesionados', group: 'lesionados', val: 7,
+      desc: '1 incidente en Ilopango con 2 lesionados, sin fallecidos.' },
+    { id: '5 lesionados', name: '5 lesionados', group: 'lesionados', val: 7,
+      desc: '1 incidente en San Salvador con 5 lesionados, sin fallecidos.' },
+  ];
+
+  // ── 47 conexiones exactas del archivo Gephi ──
+  const links = [
+    // Raíz ↔ Raíz
+    { source: 'Lugar',      target: 'Fallecidos', value: 1 },
+
+    // Lugar → cada nodo lugar
+    { source: 'Lugar', target: 'San Salvador',                    value: 1 },
+    { source: 'Lugar', target: 'Santa Ana',                       value: 1 },
+    { source: 'Lugar', target: 'Sonsonate',                       value: 1 },
+    { source: 'Lugar', target: 'La Libertad',                     value: 1 },
+    { source: 'Lugar', target: 'La libertad',                     value: 1 },
+    { source: 'Lugar', target: 'La Liberad',                      value: 1 },
+    { source: 'Lugar', target: 'La Paz',                          value: 1 },
+    { source: 'Lugar', target: 'Usulután',                        value: 1 },
+    { source: 'Lugar', target: 'Ahuachapán',                      value: 1 },
+    { source: 'Lugar', target: 'San Vicente',                     value: 1 },
+    { source: 'Lugar', target: 'San Miguel',                      value: 1 },
+    { source: 'Lugar', target: 'Chalatenango',                    value: 1 },
+    { source: 'Lugar', target: 'Cuscatlán',                       value: 1 },
+    { source: 'Lugar', target: 'Morazán',                         value: 1 },
+    { source: 'Lugar', target: 'La Unión',                        value: 1 },
+    { source: 'Lugar', target: 'Cabañas',                         value: 1 },
+    { source: 'Lugar', target: 'Carretera a Comalapa',            value: 1 },
+    { source: 'Lugar', target: 'Carretera Panamericana; Usulután',value: 1 },
+    { source: 'Lugar', target: 'Acajutla',                        value: 1 },
+    { source: 'Lugar', target: 'Atecozol',                        value: 1 },
+    { source: 'Lugar', target: 'carretera a Opico',               value: 1 },
+    { source: 'Lugar', target: 'Ilopango',                        value: 1 },
+
+    // Lugar → cada nodo fallecido
+    { source: 'Fallecidos', target: '1 fallecido',   value: 1 },
+    { source: 'Fallecidos', target: '2 fallecidos',  value: 1 },
+    { source: 'Fallecidos', target: '2 fallecido',   value: 1 },
+    { source: 'Fallecidos', target: '3 fallecidos',  value: 1 },
+    { source: 'Fallecidos', target: '4 fallecidos',  value: 1 },
+    { source: 'Fallecidos', target: '5 fallecidos',  value: 1 },
+    { source: 'Fallecidos', target: '11 fallecidos', value: 1 },
+    { source: 'Fallecidos', target: '15 fallecidos', value: 1 },
+
+    // Lugares → resultados (peso = N° de incidentes)
+    { source: 'San Salvador', target: '1 fallecido',   value: 51 },
+    { source: 'San Salvador', target: '2 fallecidos',  value: 8  },
+    { source: 'San Salvador', target: '4 fallecidos',  value: 3  },
+    { source: 'San Salvador', target: '11 fallecidos', value: 1  },
+    { source: 'San Salvador', target: '15 fallecidos', value: 1  },
+    { source: 'San Salvador', target: '2 fallecido',   value: 1  },
+    { source: 'San Salvador', target: 'No específica', value: 1  },
+    { source: 'San Salvador', target: '1 lesionado',   value: 1  },
+    { source: 'San Salvador', target: '5 lesionados',  value: 1  },
+
+    { source: 'Santa Ana',    target: '1 fallecido',   value: 21 },
+    { source: 'Santa Ana',    target: '2 fallecidos',  value: 2  },
+
+    { source: 'Sonsonate',    target: '1 fallecido',   value: 19 },
+    { source: 'Sonsonate',    target: '2 fallecidos',  value: 6  },
+    { source: 'Sonsonate',    target: '3 fallecidos',  value: 2  },
+
+    { source: 'La Libertad',  target: '1 fallecido',   value: 17 },
+    { source: 'La Libertad',  target: '2 fallecidos',  value: 1  },
+    { source: 'La Libertad',  target: '3 fallecidos',  value: 3  },
+    { source: 'La Libertad',  target: 'Animal',        value: 1  },
+
+    { source: 'La libertad',  target: '1 fallecido',   value: 1  },
+    { source: 'La Liberad',   target: '1 fallecido',   value: 1  },
+
+    { source: 'La Paz',       target: '1 fallecido',   value: 11 },
+    { source: 'La Paz',       target: '3 fallecidos',  value: 3  },
+
+    { source: 'Usulután',     target: '1 fallecido',   value: 12 },
+    { source: 'Usulután',     target: '2 fallecidos',  value: 3  },
+    { source: 'Usulután',     target: '3 fallecidos',  value: 1  },
+
+    { source: 'Ahuachapán',   target: '1 fallecido',   value: 7  },
+    { source: 'Ahuachapán',   target: '2 fallecidos',  value: 2  },
+
+    { source: 'San Vicente',  target: '1 fallecido',   value: 7  },
+    { source: 'San Vicente',  target: '2 fallecidos',  value: 1  },
+
+    { source: 'San Miguel',   target: '1 fallecido',   value: 8  },
+
+    { source: 'Chalatenango', target: '1 fallecido',   value: 5  },
+    { source: 'Chalatenango', target: '4 fallecidos',  value: 2  },
+
+    { source: 'Cuscatlán',    target: '1 fallecido',   value: 5  },
+    { source: 'Cuscatlán',    target: '2 fallecidos',  value: 1  },
+
+    { source: 'Morazán',      target: '1 fallecido',   value: 5  },
+    { source: 'Morazán',      target: '2 fallecidos',  value: 1  },
+    { source: 'Morazán',      target: '5 fallecidos',  value: 1  },
+
+    { source: 'La Unión',     target: '1 fallecido',   value: 3  },
+    { source: 'Cabañas',      target: '1 fallecido',   value: 3  },
+
+    { source: 'Carretera a Comalapa',             target: '1 fallecido', value: 1 },
+    { source: 'Carretera Panamericana; Usulután', target: '1 fallecido', value: 1 },
+    { source: 'Acajutla',                         target: '1 fallecido', value: 1 },
+    { source: 'Atecozol',                         target: '1 fallecido', value: 1 },
+    { source: 'carretera a Opico',                target: '1 fallecido', value: 1 },
+
+    { source: 'Ilopango',     target: '2 lesionados',  value: 1  },
+  ];
+
+  document.getElementById('node-count').textContent = nodes.length;
+  document.getElementById('link-count').textContent = links.length;
+
+  let hoveredNode = null;
+
+  const Graph = ForceGraph()(document.getElementById('graph-container'))
+    .width(window.innerWidth)
+    .height(window.innerHeight)
+    .backgroundColor('#0d1117')
+    .graphData({ nodes, links })
+
+    // ── Renderizado estilo Gephi ──
+    .nodeCanvasObject((node, ctx, globalScale) => {
+      const col = nodeColor(node);
+      const r   = Math.sqrt(Math.max(node.val, 1)) * 2.2;
+
+      // Halo al pasar el cursor
+      if (node === hoveredNode) {
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r + 5, 0, 2 * Math.PI);
+        ctx.fillStyle = col + '33';
+        ctx.fill();
+      }
+
+      // Círculo principal
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = col;
+      ctx.fill();
+
+      // Borde delgado blanco
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth   = 0.6;
+      ctx.stroke();
+
+      // Etiqueta (siempre visible, escala con zoom)
+      const fontSize  = Math.max(11 / globalScale, 1.5);
+      const label     = node.name.length > 20 ? node.name.slice(0, 18) + '…' : node.name;
+      ctx.font        = `500 ${fontSize}px Inter, sans-serif`;
+      ctx.textAlign   = 'center';
+      ctx.textBaseline = 'top';
+
+      // Sombra para legibilidad
+      ctx.shadowColor  = '#0d1117';
+      ctx.shadowBlur   = 3;
+      ctx.fillStyle    = 'rgba(255,255,255,0.88)';
+      ctx.fillText(label, node.x, node.y + r + 2 / globalScale);
+      ctx.shadowBlur   = 0;
+    })
+    .nodePointerAreaPaint((node, color, ctx) => {
+      const r = Math.sqrt(Math.max(node.val, 1)) * 2.2;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+    })
+
+    // ── Aristas ──
+    .linkColor(l => {
+      const src = typeof l.source === 'object' ? l.source : null;
+      const base = (src && src.group === 'lugar') ? nodeColor(src) : '#ffffff';
+      const a = Math.min(0.18 + (l.value || 1) * 0.022, 0.75);
+      return base + Math.round(a * 255).toString(16).padStart(2, '0');
+    })
+    .linkWidth(l => 0.5 + Math.log((l.value || 1) + 1) * 1.4)
+    .linkDirectionalArrowLength(8)
+    .linkDirectionalArrowRelPos(1)
+    .linkDirectionalArrowColor(l => {
+      const src = typeof l.source === 'object' ? l.source : null;
+      const base = (src && src.group === 'lugar') ? nodeColor(src) : '#ffffff';
+      return base + 'bb';
+    })
+    .linkDirectionalParticles(l => Math.min(Math.ceil((l.value || 1) / 8) + 1, 4))
+    .linkDirectionalParticleWidth(l => 1.2 + Math.log((l.value || 1) + 1) * 0.4)
+    .linkDirectionalParticleColor(l => {
+      const src = typeof l.source === 'object' ? l.source : null;
+      return (src && src.group === 'lugar') ? nodeColor(src) : '#ffffff';
+    })
+    .linkDirectionalParticleSpeed(l => 0.003 + (l.value || 1) * 0.0004)
+
+    // ── Interactividad ──
+    .onNodeHover(node => {
+      hoveredNode = node;
+      document.getElementById('graph-container').style.cursor = node ? 'pointer' : 'default';
+    })
+    .onNodeClick(node => showInfo(node))
+    .onBackgroundClick(hideInfo)
+    .onLinkHover(link => {
+      const tip = document.getElementById('link-tip');
+      if (link) {
+        const src = typeof link.source === 'object' ? link.source.name : link.source;
+        const tgt = typeof link.target === 'object' ? link.target.name : link.target;
+        tip.innerHTML = `<strong>${link.value}</strong> incidente(s): <strong>${src}</strong> → <strong>${tgt}</strong>`;
+        tip.style.opacity = '1';
+      } else {
+        tip.style.opacity = '0';
+      }
+    });
+
+  // Fuerzas estilo ForceAtlas2
+  Graph.d3Force('charge').strength(-600);
+  Graph.d3Force('link').distance(link => {
+    const sg = typeof link.source === 'object' ? link.source.group : '';
+    const tg = typeof link.target === 'object' ? link.target.group : '';
+    if (sg === 'raiz' || tg === 'raiz') return 160;
+    return 90;
+  });
+
+  Graph.onEngineStop(() => Graph.zoomToFit(600, 60));
+
+  document.addEventListener('mousemove', ev => {
+    const tip = document.getElementById('link-tip');
+    tip.style.left = (ev.clientX + 14) + 'px';
+    tip.style.top  = (ev.clientY - 10) + 'px';
+  });
+
+  function showInfo(node) {
+    const panel = document.getElementById('info-panel');
+    const nodeLinks = links.filter(l => {
+      const sid = typeof l.source === 'object' ? l.source.id : l.source;
+      const tid = typeof l.target === 'object' ? l.target.id : l.target;
+      return sid === node.id || tid === node.id;
+    });
+    const totalW = nodeLinks.reduce((a, l) => a + (l.value || 1), 0);
+    const col    = nodeColor(node);
+
+    document.getElementById('info-tag').textContent  = LABEL[node.group] || node.group;
+    document.getElementById('info-tag').style.color  = col;
+    document.getElementById('info-name').textContent = node.name;
+    document.getElementById('info-desc').textContent = node.desc || 'Sin descripción disponible.';
+    document.getElementById('info-footer').textContent =
+      `${nodeLinks.length} conexión(es) · ${totalW} incidente(s) acumulados`;
+
+    panel.classList.add('visible');
+    Graph.centerAt(node.x, node.y, 800);
+    Graph.zoom(3.5, 800);
+  }
+
+  function hideInfo() {
+    document.getElementById('info-panel').classList.remove('visible');
+  }
+
+  document.getElementById('close-panel').addEventListener('click', hideInfo);
+
+  window.addEventListener('resize', () => {
+    Graph.width(window.innerWidth).height(window.innerHeight);
+  });
+
+})();
+</script>
+</body>
+</html>

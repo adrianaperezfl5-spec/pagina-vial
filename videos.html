@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Videos — Factores culturales y siniestralidad vial</title>
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/videos-page.css" />
+</head>
+<body class="vp-body">
+
+<!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+<header class="navbar" id="navbar">
+  <div class="navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <svg class="navbar__logo-icon" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo">
+        <polygon points="20,2 34,38 6,38" fill="#fff" />
+        <rect x="4" y="38" width="32" height="4" rx="2" fill="#fff" />
+        <rect x="10" y="18" width="20" height="4" rx="2" fill="#111" opacity=".5" />
+        <rect x="13" y="28" width="14" height="3" rx="1.5" fill="#111" opacity=".4" />
+      </svg>
+      <span class="navbar__logo-text">Factores culturales y siniestralidad vial</span>
+    </a>
+
+    <nav class="navbar__nav" aria-label="Navegación principal">
+      <a href="index.html#capitulos"     class="vp-nav-link">Capítulos</a>
+      <a href="index.html#hallazgos"     class="vp-nav-link">Hallazgos</a>
+      <a href="index.html#investigadores" class="vp-nav-link">Investigadores</a>
+      <div class="navbar__separator" aria-hidden="true"></div>
+      <a href="videos.html"              class="vp-nav-link vp-nav-link--active">Videos</a>
+      <a href="index.html#podcast"       class="vp-nav-link">Pódcast</a>
+      <a href="index.html#grafos"        class="vp-nav-link vp-nav-link--highlight">Redes</a>
+    </nav>
+
+    <button class="navbar__search" aria-label="Buscar">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <button class="navbar__hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="navbar-dashed" aria-hidden="true"></div>
+
+<!-- Mobile menu -->
+<nav class="navbar__mobile-menu" aria-label="Menú móvil">
+  <a href="index.html"              class="mobile-nav-link">Inicio</a>
+  <a href="index.html#capitulos"    class="mobile-nav-link">Capítulos</a>
+  <a href="index.html#hallazgos"    class="mobile-nav-link">Hallazgos</a>
+  <a href="index.html#investigadores" class="mobile-nav-link">Investigadores</a>
+  <a href="videos.html"             class="mobile-nav-link mobile-nav-link--active">Videos</a>
+  <a href="index.html#podcast"      class="mobile-nav-link">Pódcast</a>
+  <a href="index.html#grafos"       class="mobile-nav-link mobile-nav-link--highlight">Redes interactivas</a>
+</nav>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="vp-hero">
+  <div class="vp-container">
+    <h1 class="vp-hero__title">Video</h1>
+    <div class="vp-hero__rule"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ TODAY'S VIDEOS ═══════════════════════ -->
+<section class="vp-section vp-container">
+  <h2 class="vp-section__heading">Videos de hoy</h2>
+
+  <!-- Video destacado -->
+  <div class="vp-featured-wrap">
+    <article class="vp-card vp-card--featured vp-card--solo" tabindex="0">
+      <div class="vp-card__thumb vp-card__thumb--video">
+        <video class="vp-card__video" src="assets/video1.mp4" controls preload="metadata" playsinline></video>
+      </div>
+      <div class="vp-card__info">
+        <p class="vp-card__category">Seguridad vial</p>
+        <h3 class="vp-card__title">Tráfico en hora pico: las calles más peligrosas de San Salvador</h3>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SHORTS GRID ═══════════════════════════ -->
+<section class="vp-section vp-container">
+  <h2 class="vp-section__heading">Todos los videos</h2>
+
+  <div class="vp-shorts-grid">
+
+    <!-- Short 1 -->
+    <article class="vp-short" tabindex="0">
+      <div class="vp-short__thumb" style="background:linear-gradient(160deg,#0d1117,#1a2e1a);">
+        <div class="vp-short__overlay">
+          <button class="vp-short__play" aria-label="Reproducir">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M6 4l12 6-12 6V4z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <span class="vp-short__duration">2:34</span>
+        <div class="vp-short__reporter">
+          <div class="vp-short__reporter-avatar" style="background:#C8215A;">A</div>
+          <div>
+            <p class="vp-short__reporter-name">Amir Galeano</p>
+            <p class="vp-short__reporter-role">Investigador principal</p>
+          </div>
+        </div>
+      </div>
+      <div class="vp-short__info">
+        <p class="vp-short__category">Seguridad vial</p>
+        <h3 class="vp-short__title">Tráfico en hora pico: las calles más peligrosas de San Salvador</h3>
+      </div>
+    </article>
+
+    <!-- Short 2 -->
+    <article class="vp-short" tabindex="0">
+      <div class="vp-short__thumb" style="background:linear-gradient(160deg,#0d1117,#2e1a1a);">
+        <div class="vp-short__overlay">
+          <button class="vp-short__play" aria-label="Reproducir">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M6 4l12 6-12 6V4z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <span class="vp-short__duration">1:58</span>
+        <div class="vp-short__reporter">
+          <div class="vp-short__reporter-avatar" style="background:#4A6741;">K</div>
+          <div>
+            <p class="vp-short__reporter-name">Kenneth Delgado</p>
+            <p class="vp-short__reporter-role">Investigador de campo</p>
+          </div>
+        </div>
+      </div>
+      <div class="vp-short__info">
+        <p class="vp-short__category">Reportaje</p>
+        <h3 class="vp-short__title">Agente de tránsito: un día en las intersecciones más caóticas</h3>
+      </div>
+    </article>
+
+    <!-- Short 3 -->
+    <article class="vp-short" tabindex="0">
+      <div class="vp-short__thumb" style="background:linear-gradient(160deg,#0d1117,#1a1a2e);">
+        <div class="vp-short__overlay">
+          <button class="vp-short__play" aria-label="Reproducir">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M6 4l12 6-12 6V4z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <span class="vp-short__duration">3:12</span>
+        <div class="vp-short__reporter">
+          <div class="vp-short__reporter-avatar" style="background:#F5C800; color:#111;">A</div>
+          <div>
+            <p class="vp-short__reporter-name">Adriana Flores</p>
+            <p class="vp-short__reporter-role">Co-investigadora</p>
+          </div>
+        </div>
+      </div>
+      <div class="vp-short__info">
+        <p class="vp-short__category">Análisis</p>
+        <h3 class="vp-short__title">Vías congestionadas: infraestructura que no crece al ritmo del tráfico</h3>
+      </div>
+    </article>
+
+    <!-- Short 4 -->
+    <article class="vp-short" tabindex="0">
+      <div class="vp-short__thumb" style="background:linear-gradient(160deg,#0d1117,#2e2a1a);">
+        <div class="vp-short__overlay">
+          <button class="vp-short__play" aria-label="Reproducir">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M6 4l12 6-12 6V4z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <span class="vp-short__duration">4:05</span>
+        <div class="vp-short__reporter">
+          <div class="vp-short__reporter-avatar" style="background:#C8215A;">A</div>
+          <div>
+            <p class="vp-short__reporter-name">Amir Galeano</p>
+            <p class="vp-short__reporter-role">Investigador principal</p>
+          </div>
+        </div>
+      </div>
+      <div class="vp-short__info">
+        <p class="vp-short__category">Entrevista</p>
+        <h3 class="vp-short__title">¿Conocen los conductores las señales de tránsito? Lo que revelan las encuestas</h3>
+      </div>
+    </article>
+
+    <!-- Short 5 -->
+    <article class="vp-short" tabindex="0">
+      <div class="vp-short__thumb" style="background:linear-gradient(160deg,#0d1117,#1a2e2e);">
+        <div class="vp-short__overlay">
+          <button class="vp-short__play" aria-label="Reproducir">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M6 4l12 6-12 6V4z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <span class="vp-short__duration">2:47</span>
+        <div class="vp-short__reporter">
+          <div class="vp-short__reporter-avatar" style="background:#4A6741;">K</div>
+          <div>
+            <p class="vp-short__reporter-name">Kenneth Delgado</p>
+            <p class="vp-short__reporter-role">Investigador de campo</p>
+          </div>
+        </div>
+      </div>
+      <div class="vp-short__info">
+        <p class="vp-short__category">Documental</p>
+        <h3 class="vp-short__title">Motociclistas: el grupo más vulnerable en las estadísticas de siniestros</h3>
+      </div>
+    </article>
+
+    <!-- Short 6 -->
+    <article class="vp-short" tabindex="0">
+      <div class="vp-short__thumb" style="background:linear-gradient(160deg,#0d1117,#2a1a2e);">
+        <div class="vp-short__overlay">
+          <button class="vp-short__play" aria-label="Reproducir">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M6 4l12 6-12 6V4z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <span class="vp-short__duration">5:20</span>
+        <div class="vp-short__reporter">
+          <div class="vp-short__reporter-avatar" style="background:#F5C800; color:#111;">A</div>
+          <div>
+            <p class="vp-short__reporter-name">Adriana Flores</p>
+            <p class="vp-short__reporter-role">Co-investigadora</p>
+          </div>
+        </div>
+      </div>
+      <div class="vp-short__info">
+        <p class="vp-short__category">Datos</p>
+        <h3 class="vp-short__title">10,397 siniestros en 2026: analizamos los números detrás de la crisis vial</h3>
+      </div>
+    </article>
+
+    <!-- Short 7 -->
+    <article class="vp-short" tabindex="0">
+      <div class="vp-short__thumb" style="background:linear-gradient(160deg,#0d1117,#1a2a1a);">
+        <div class="vp-short__overlay">
+          <button class="vp-short__play" aria-label="Reproducir">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M6 4l12 6-12 6V4z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <span class="vp-short__duration">3:45</span>
+        <div class="vp-short__reporter">
+          <div class="vp-short__reporter-avatar" style="background:#C8215A;">A</div>
+          <div>
+            <p class="vp-short__reporter-name">Amir Galeano</p>
+            <p class="vp-short__reporter-role">Investigador principal</p>
+          </div>
+        </div>
+      </div>
+      <div class="vp-short__info">
+        <p class="vp-short__category">Cultura vial</p>
+        <h3 class="vp-short__title">Normalización del riesgo: por qué los salvadoreños ignoran las señales</h3>
+      </div>
+    </article>
+
+    <!-- Short 8 -->
+    <article class="vp-short" tabindex="0">
+      <div class="vp-short__thumb" style="background:linear-gradient(160deg,#0d1117,#2e1a0d);">
+        <div class="vp-short__overlay">
+          <button class="vp-short__play" aria-label="Reproducir">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M6 4l12 6-12 6V4z" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <span class="vp-short__duration">1:33</span>
+        <div class="vp-short__reporter">
+          <div class="vp-short__reporter-avatar" style="background:#4A6741;">K</div>
+          <div>
+            <p class="vp-short__reporter-name">Kenneth Delgado</p>
+            <p class="vp-short__reporter-role">Investigador de campo</p>
+          </div>
+        </div>
+      </div>
+      <div class="vp-short__info">
+        <p class="vp-short__category">Infraestructura</p>
+        <h3 class="vp-short__title">Baches y señalización borrosa: el entorno que obliga a improvisar</h3>
+      </div>
+    </article>
+
+  </div><!-- /.vp-shorts-grid -->
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer class="vp-footer">
+  <div class="vp-container">
+    <p>© 2026 Factores culturales y siniestralidad vial · <a href="index.html">Volver al inicio</a></p>
+  </div>
+</footer>
+
+<script>
+  /* Hamburger */
+  const ham = document.querySelector('.navbar__hamburger');
+  const mobileMenu = document.querySelector('.navbar__mobile-menu');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    ham.setAttribute('aria-expanded', mobileMenu.classList.contains('open'));
+  });
+
+  /* Navbar scroll */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+</script>
+</body>
+</html>

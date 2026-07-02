@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Red de víctimas — Siniestralidad Vial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      height: 100vh;
+      user-select: none;
+    }
+
+    #graph-container { width: 100vw; height: 100vh; }
+
+    /* ── Header ── */
+    .header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 20px 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(10,10,10,.95) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .header-left { pointer-events: all; }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 18px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14);
+      border-radius: 100px; color: rgba(255,255,255,.85);
+      font-size: 13px; font-weight: 500; font-family: 'Inter', sans-serif;
+      text-decoration: none; cursor: pointer;
+      transition: background .18s, border-color .18s;
+    }
+    .back-btn:hover { background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.25); }
+
+    .header-center { text-align: center; }
+    .header-center h1 { font-size: 16px; font-weight: 700; color: #00F2E6; letter-spacing: .01em; }
+    .header-center p  { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 3px; }
+    .header-right { width: 100px; }
+
+    /* ── Badges ── */
+    .stats-bar {
+      position: fixed; top: 76px; left: 28px; z-index: 200;
+      display: flex; gap: 8px;
+    }
+    .stat-badge {
+      background: rgba(10,10,10,.82); border: 1px solid rgba(255,255,255,.09);
+      border-radius: 8px; padding: 6px 13px; font-size: 12px;
+      color: rgba(255,255,255,.55); backdrop-filter: blur(10px);
+    }
+    .stat-badge strong { color: #00F2E6; font-weight: 700; }
+
+    /* ── Leyenda ── */
+    .legend {
+      position: fixed; bottom: 32px; left: 28px; z-index: 200;
+      background: rgba(10,10,10,.88); border: 1px solid rgba(255,255,255,.09);
+      border-radius: 14px; padding: 16px 18px; backdrop-filter: blur(14px);
+      min-width: 210px;
+    }
+    .legend h3 {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: rgba(255,255,255,.35); margin-bottom: 12px;
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 8px; font-size: 12px; color: rgba(255,255,255,.75);
+    }
+    .legend-item:last-child { margin-bottom: 0; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── Escala de grosor ── */
+    .weight-scale {
+      position: fixed; bottom: 32px; right: 28px; z-index: 200;
+      background: rgba(10,10,10,.88); border: 1px solid rgba(255,255,255,.09);
+      border-radius: 14px; padding: 16px 18px; width: 190px;
+      backdrop-filter: blur(14px);
+    }
+    .weight-scale h3 {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: rgba(255,255,255,.35); margin-bottom: 12px;
+    }
+    .scale-row {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 8px; font-size: 11px; color: rgba(255,255,255,.5);
+    }
+    .scale-row:last-child { margin-bottom: 0; }
+    .scale-line {
+      border-radius: 2px; background: rgba(150,180,255,.5); flex-shrink: 0;
+    }
+
+    /* ── Tooltip de arista ── */
+    .link-tip {
+      position: fixed; z-index: 300; pointer-events: none;
+      background: rgba(10,10,10,.95); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 10px; padding: 9px 14px; font-size: 12px; line-height: 1.6;
+      opacity: 0; transition: opacity .15s; white-space: nowrap;
+    }
+    .link-tip strong { color: #00F2E6; }
+
+    /* ── Panel de info (click nodo) ── */
+    .info-panel {
+      position: fixed; top: 50%; right: 28px;
+      transform: translateY(-50%) translateX(10px);
+      z-index: 200;
+      background: rgba(10,10,10,.92); border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px; padding: 24px; width: 270px;
+      backdrop-filter: blur(16px);
+      opacity: 0; pointer-events: none;
+      transition: opacity .28s, transform .28s;
+    }
+    .info-panel.visible {
+      opacity: 1; pointer-events: all;
+      transform: translateY(-50%) translateX(0);
+    }
+    .info-panel__close {
+      position: absolute; top: 14px; right: 14px;
+      width: 26px; height: 26px; background: rgba(255,255,255,.07);
+      border: none; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.5); transition: background .15s;
+    }
+    .info-panel__close:hover { background: rgba(255,255,255,.14); }
+    .info-panel__tag  { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 8px; }
+    .info-panel__name { font-size: 20px; font-weight: 800; line-height: 1.2; margin-bottom: 12px; padding-right: 20px; }
+    .info-panel__desc { font-size: 12.5px; line-height: 1.75; color: rgba(255,255,255,.6); }
+    .info-panel__footer {
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      font-size: 11px; color: rgba(255,255,255,.3);
+    }
+
+    /* ── Hint ── */
+    .controls-hint {
+      position: fixed; top: 76px; right: 28px; z-index: 200; text-align: right;
+    }
+    .controls-hint p { font-size: 11px; color: rgba(255,255,255,.22); margin-bottom: 4px; }
+
+    canvas { display: block; image-rendering: crisp-edges; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-left">
+    <a href="index.html" class="back-btn">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+        <path d="M8.5 2L3.5 6.5l5 4.5" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Volver
+    </a>
+  </div>
+  <div class="header-center">
+    <h1>Red de víctimas viales</h1>
+    <p>El Salvador · Lesionados y fallecidos por incidente · grosor = frecuencia</p>
+  </div>
+  <div class="header-right"></div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-badge"><strong id="node-count">26</strong> nodos</div>
+  <div class="stat-badge"><strong id="link-count">—</strong> conexiones</div>
+</div>
+
+<div class="controls-hint">
+  <p>Arrastrar → mover</p>
+  <p>Scroll → zoom</p>
+  <p>Click nodo → info</p>
+  <p>Hover línea → detalle</p>
+</div>
+
+<div id="graph-container"></div>
+
+<div class="legend">
+  <h3>Tipo de nodo</h3>
+  <div class="legend-item"><div class="legend-dot" style="background:#ffffff;"></div>Categoría principal</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#00F2E6;"></div>Cantidad de lesionados</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f44336;"></div>Cantidad de fallecidos</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#FFC107;"></div>Tipo especial</div>
+</div>
+
+<div class="weight-scale">
+  <h3>Grosor = N° incidentes</h3>
+  <div class="scale-row"><div class="scale-line" style="width:40px;height:8px;"></div>18 incidentes</div>
+  <div class="scale-row"><div class="scale-line" style="width:28px;height:5.5px;"></div>10 incidentes</div>
+  <div class="scale-row"><div class="scale-line" style="width:18px;height:3.5px;"></div>5 incidentes</div>
+  <div class="scale-row"><div class="scale-line" style="width:10px;height:1.5px;"></div>1 incidente</div>
+</div>
+
+<div class="link-tip" id="link-tip"></div>
+
+<div class="info-panel" id="info-panel">
+  <button class="info-panel__close" id="close-panel" aria-label="Cerrar">
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+      <path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </button>
+  <div class="info-panel__tag"  id="info-tag"></div>
+  <div class="info-panel__name" id="info-name"></div>
+  <div class="info-panel__desc" id="info-desc"></div>
+  <div class="info-panel__footer" id="info-footer"></div>
+</div>
+
+<script src="https://unpkg.com/force-graph@1/dist/force-graph.min.js"></script>
+<script>
+(function () {
+
+  const COLOR = {
+    categoria:  '#ffffff',
+    lesionados: '#00F2E6',
+    fallecidos: '#f44336',
+    especial:   '#FFC107',
+  };
+
+  const LABEL = {
+    categoria:  'Categoría principal',
+    lesionados: 'Cantidad de lesionados',
+    fallecidos: 'Cantidad de fallecidos',
+    especial:   'Tipo especial',
+  };
+
+  const DESC = {
+    'Lesionados':     'Nodo raíz que agrupa todos los registros de personas lesionadas. Sus aristas conectan con los nodos de fallecidos que coexistieron en los mismos incidentes.',
+    'Fallecidos':     'Nodo raíz que agrupa todos los registros de personas fallecidas. Relacionado con los conteos de lesionados para mostrar la gravedad de cada tipo de siniestro.',
+    '1 lesionado':    '18 incidentes tuvieron 1 lesionado y 1 fallecido — la combinación más frecuente del dataset. También aparece con 2, 3 y 4 fallecidos en casos menos comunes.',
+    '2 lesionados':   '10 incidentes con 2 lesionados registraron 1 fallecido. Se conecta también con 2 y 3 fallecidos.',
+    '3 lesionados':   '8 incidentes con 3 lesionados y 1 fallecido registrado.',
+    '4 lesionados':   '5 incidentes con 4 lesionados y 1 fallecido.',
+    '5 lesionados':   'Se relaciona con múltiples cantidades de fallecidos: 1, 3, 4 y hasta 15 fallecidos en un caso extremo.',
+    '6 lesionados':   'Conectado a 1 y 3 fallecidos, cada uno en 1 incidente.',
+    '7 lesionados':   '1 incidente con 7 lesionados y 2 fallecidos.',
+    '10 lesionados':  'Conectado a 1 y 2 fallecidos (1 incidente cada uno).',
+    '12 lesionados':  '2 incidentes con 1 fallecido y 2 incidentes con 2 fallecidos.',
+    '14 lesionados':  '1 incidente con 14 lesionados y 5 fallecidos.',
+    '15 lesionados':  '1 incidente con 15 lesionados y 1 fallecido.',
+    '18 lesionados':  '1 incidente con 18 lesionados y 2 fallecidos.',
+    '21 lesionados':  '1 incidente con 21 lesionados y 1 fallecido.',
+    '2 lesionado':    'Registro de 2 lesionados con 1 fallecido (1 incidente).',
+    '5 lesionado':    'Registro de 5 lesionados con 4 fallecidos (1 incidente).',
+    '1 fallecido':    'El resultado más frecuente: aparece en la mayoría de combinaciones. Nodo con el mayor peso acumulado de todo el grafo.',
+    '2 fallecidos':   'Segundo resultado más frecuente. Conectado a 10 lesionados, 18 lesionados, 1 lesionado, 2 lesionados, 7 lesionados y 12 lesionados.',
+    '2 fallecido':    'Variante de registro de 2 fallecidos, presente en 1 incidente con 2 lesionados.',
+    '3 fallecidos':   'Presente en 3 tipos de incidentes: con 1, 2, 5 y 6 lesionados.',
+    '4 fallecidos':   'Registrado en incidentes con 1 lesionado, 5 lesionados y 5 lesionado (variante).',
+    '5 fallecidos':   '1 incidente extremo con 14 lesionados y 5 fallecidos.',
+    '15 fallecidos':  'Caso excepcional: 15 fallecidos en un incidente con 5 lesionados registrados. El valor más alto de fallecidos del dataset.',
+    'Animal':         'Incidentes donde un animal es causante o víctima. Presenta un auto-enlace en el GEXF (registros agrupados bajo esta categoría).',
+    'No específica':  'Causa no especificada en el registro. Conectado únicamente a 1 lesionado.',
+  };
+
+  // Posiciones originales del GEXF escaladas ×4 para mejor visualización
+  const S = 4;
+  const nodes = [
+    { id: 'Lesionados',    name: 'Lesionados',    group: 'categoria',  val: 24, x:  -30, y: -130 },
+    { id: 'Fallecidos',    name: 'Fallecidos',    group: 'categoria',  val: 24, x:   18, y: -130 },
+    { id: '10 lesionados', name: '10 lesionados', group: 'lesionados', val: 10, x:  21.28  * S, y:   38.42 * S },
+    { id: '2 fallecidos',  name: '2 fallecidos',  group: 'fallecidos', val: 17, x:  10.10  * S, y:   40.17 * S },
+    { id: '18 lesionados', name: '18 lesionados', group: 'lesionados', val: 10, x:  13.60  * S, y:   56.04 * S },
+    { id: '1 lesionado',   name: '1 lesionado',   group: 'lesionados', val: 22, x:   0.87  * S, y:   30.76 * S },
+    { id: '1 fallecido',   name: '1 fallecido',   group: 'fallecidos', val: 24, x:   2.58  * S, y:   24.65 * S },
+    { id: '5 lesionados',  name: '5 lesionados',  group: 'lesionados', val: 13, x: -29.51  * S, y:   36.01 * S },
+    { id: '4 fallecidos',  name: '4 fallecidos',  group: 'fallecidos', val: 12, x: -33.56  * S, y:   30.05 * S },
+    { id: '2 lesionados',  name: '2 lesionados',  group: 'lesionados', val: 17, x:   7.50  * S, y:   30.11 * S },
+    { id: '3 lesionados',  name: '3 lesionados',  group: 'lesionados', val: 13, x:   3.98  * S, y:   20.78 * S },
+    { id: '2 fallecido',   name: '2 fallecido',   group: 'fallecidos', val: 9,  x:  26.17  * S, y:   25.75 * S },
+    { id: '15 fallecidos', name: '15 fallecidos', group: 'fallecidos', val: 10, x: -41.87  * S, y:   42.37 * S },
+    { id: '4 lesionados',  name: '4 lesionados',  group: 'lesionados', val: 12, x:   0.00  * S, y:   19.38 * S },
+    { id: '6 lesionados',  name: '6 lesionados',  group: 'lesionados', val: 10, x: -16.22  * S, y:   23.34 * S },
+    { id: '3 fallecidos',  name: '3 fallecidos',  group: 'fallecidos', val: 11, x: -15.77  * S, y:   34.22 * S },
+    { id: 'Animal',        name: 'Animal',        group: 'especial',   val: 12, x: -130,  y:  -95 },
+    { id: '12 lesionados', name: '12 lesionados', group: 'lesionados', val: 11, x:  13.70  * S, y:   34.09 * S },
+    { id: 'No específica', name: 'No específica', group: 'especial',   val: 10, x:  17.60  * S, y:   18.56 * S },
+    { id: '14 lesionados', name: '14 lesionados', group: 'lesionados', val: 10, x:  140, y:  -90 },
+    { id: '5 fallecidos',  name: '5 fallecidos',  group: 'fallecidos', val: 10, x:  115, y: -110 },
+    { id: '21 lesionados', name: '21 lesionados', group: 'lesionados', val: 10, x:  -3.46  * S, y:    7.02 * S },
+    { id: '7 lesionados',  name: '7 lesionados',  group: 'lesionados', val: 10, x:  21.23  * S, y:   52.86 * S },
+    { id: '15 lesionados', name: '15 lesionados', group: 'lesionados', val: 10, x:  12.41  * S, y:    8.20 * S },
+    { id: '2 lesionado',   name: '2 lesionado',   group: 'lesionados', val: 9,  x:   4.69  * S, y:    5.82 * S },
+    { id: '5 lesionado',   name: '5 lesionado',   group: 'lesionados', val: 9,  x: -46.72  * S, y:   27.03 * S },
+  ];
+
+  const links = [
+    { source: 'Lesionados',    target: 'Fallecidos',    value: 1  },
+    { source: '10 lesionados', target: '2 fallecidos',  value: 1  },
+    { source: '18 lesionados', target: '2 fallecidos',  value: 1  },
+    { source: '1 lesionado',   target: '1 fallecido',   value: 18 },
+    { source: '5 lesionados',  target: '4 fallecidos',  value: 2  },
+    { source: '2 lesionados',  target: '1 fallecido',   value: 10 },
+    { source: '1 lesionado',   target: '4 fallecidos',  value: 1  },
+    { source: '3 lesionados',  target: '1 fallecido',   value: 8  },
+    { source: '1 lesionado',   target: '2 fallecidos',  value: 5  },
+    { source: '5 lesionados',  target: '1 fallecido',   value: 1  },
+    { source: '2 lesionados',  target: '2 fallecidos',  value: 3  },
+    { source: '2 lesionados',  target: '2 fallecido',   value: 1  },
+    { source: '5 lesionados',  target: '15 fallecidos', value: 1  },
+    { source: '4 lesionados',  target: '1 fallecido',   value: 5  },
+    { source: '6 lesionados',  target: '3 fallecidos',  value: 1  },
+    { source: '1 lesionado',   target: '3 fallecidos',  value: 1  },
+    { source: '12 lesionados', target: '1 fallecido',   value: 2  },
+    { source: '5 lesionados',  target: '3 fallecidos',  value: 1  },
+    { source: '1 lesionado',   target: 'No específica', value: 1  },
+    { source: '6 lesionados',  target: '1 fallecido',   value: 1  },
+    { source: '12 lesionados', target: '2 fallecidos',  value: 2  },
+    { source: '14 lesionados', target: '5 fallecidos',  value: 1  },
+    { source: '21 lesionados', target: '1 fallecido',   value: 1  },
+    { source: '7 lesionados',  target: '2 fallecidos',  value: 1  },
+    { source: '2 lesionados',  target: '3 fallecidos',  value: 1  },
+    { source: '15 lesionados', target: '1 fallecido',   value: 1  },
+    { source: '10 lesionados', target: '1 fallecido',   value: 1  },
+    { source: '2 lesionado',   target: '1 fallecido',   value: 1  },
+    { source: '5 lesionado',   target: '4 fallecidos',  value: 1  },
+  ];
+
+  document.getElementById('node-count').textContent = nodes.length;
+  document.getElementById('link-count').textContent = links.length;
+
+  // Fijar posiciones del GEXF para reproducir el layout de Gephi exactamente
+  nodes.forEach(n => { n.fx = n.x; n.fy = n.y; });
+
+  let hoveredNode = null;
+
+  const Graph = ForceGraph()(document.getElementById('graph-container'))
+    .width(window.innerWidth)
+    .height(window.innerHeight)
+    .backgroundColor('#0d1117')
+    .graphData({ nodes, links })
+
+    // ── Renderizado estilo Gephi ──
+    .nodeCanvasObject((node, ctx, globalScale) => {
+      const col = COLOR[node.group];
+      const r   = Math.sqrt(Math.max(node.val, 1)) * 2.2;
+
+      // Halo hover
+      if (node === hoveredNode) {
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r + 5, 0, 2 * Math.PI);
+        ctx.fillStyle = col + '33';
+        ctx.fill();
+      }
+
+      // Círculo
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = col;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth   = 0.6;
+      ctx.stroke();
+
+      // Etiqueta
+      const fontSize = Math.max(11 / globalScale, 1.5);
+      const label    = node.name.length > 22 ? node.name.slice(0, 20) + '…' : node.name;
+      ctx.font       = `500 ${fontSize}px Inter, sans-serif`;
+      ctx.textAlign  = 'center';
+      ctx.textBaseline = 'top';
+      ctx.shadowColor  = '#0d1117';
+      ctx.shadowBlur   = 3;
+      ctx.fillStyle    = 'rgba(255,255,255,0.88)';
+      ctx.fillText(label, node.x, node.y + r + 2 / globalScale);
+      ctx.shadowBlur   = 0;
+    })
+    .nodePointerAreaPaint((node, color, ctx) => {
+      const r = Math.sqrt(Math.max(node.val, 1)) * 2.2;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+    })
+
+    // ── Aristas ──
+    .linkColor(l => {
+      const a = Math.min(0.15 + (l.value || 1) * 0.025, 0.72);
+      return `rgba(180,200,255,${a})`;
+    })
+    .linkWidth(l => 0.5 + Math.log((l.value || 1) + 1) * 1.6)
+    .linkDirectionalArrowLength(8)
+    .linkDirectionalArrowRelPos(1)
+    .linkDirectionalArrowColor(l => {
+      const a = Math.min(0.4 + (l.value || 1) * 0.03, 0.9);
+      return `rgba(180,200,255,${a})`;
+    })
+    .linkDirectionalParticles(l => Math.min(Math.ceil((l.value || 1) / 4) + 1, 4))
+    .linkDirectionalParticleWidth(l => 1.0 + Math.log((l.value || 1) + 1) * 0.4)
+    .linkDirectionalParticleColor(() => 'rgba(0,242,230,0.75)')
+    .linkDirectionalParticleSpeed(l => 0.003 + (l.value || 1) * 0.0007)
+
+    // ── Interacción ──
+    .onNodeHover(node => {
+      hoveredNode = node;
+      document.getElementById('graph-container').style.cursor = node ? 'pointer' : 'default';
+    })
+    .onNodeClick(node => showInfo(node))
+    .onBackgroundClick(hideInfo)
+    .onLinkHover(link => {
+      const tip = document.getElementById('link-tip');
+      if (link) {
+        const src = typeof link.source === 'object' ? link.source.name : link.source;
+        const tgt = typeof link.target === 'object' ? link.target.name : link.target;
+        tip.innerHTML = `<strong>${link.value}</strong> incidente(s): <strong>${src}</strong> → <strong>${tgt}</strong>`;
+        tip.style.opacity = '1';
+      } else {
+        tip.style.opacity = '0';
+      }
+    });
+
+  // Posiciones fijas: sin simulación de fuerzas
+  Graph.d3Force('charge', null);
+  Graph.d3Force('link', null);
+  Graph.d3Force('center', null);
+  Graph.onEngineStop(() => Graph.zoomToFit(600, 60));
+
+  document.addEventListener('mousemove', ev => {
+    const tip = document.getElementById('link-tip');
+    tip.style.left = (ev.clientX + 14) + 'px';
+    tip.style.top  = (ev.clientY - 10) + 'px';
+  });
+
+  function showInfo(node) {
+    const panel = document.getElementById('info-panel');
+    const nodeLinks = links.filter(l => {
+      const sid = typeof l.source === 'object' ? l.source.id : l.source;
+      const tid = typeof l.target === 'object' ? l.target.id : l.target;
+      return sid === node.id || tid === node.id;
+    });
+    const totalW = nodeLinks.reduce((a, l) => a + (l.value || 1), 0);
+
+    document.getElementById('info-tag').textContent  = LABEL[node.group];
+    document.getElementById('info-tag').style.color  = COLOR[node.group];
+    document.getElementById('info-name').textContent = node.name;
+    document.getElementById('info-desc').textContent = DESC[node.id] || 'Sin descripción disponible.';
+    document.getElementById('info-footer').textContent =
+      `${nodeLinks.length} conexión(es) · ${totalW} incidente(s) acumulados`;
+
+    panel.classList.add('visible');
+    Graph.centerAt(node.x, node.y, 800);
+    Graph.zoom(3, 800);
+  }
+
+  function hideInfo() {
+    document.getElementById('info-panel').classList.remove('visible');
+  }
+
+  document.getElementById('close-panel').addEventListener('click', hideInfo);
+
+  window.addEventListener('resize', () => {
+    Graph.width(window.innerWidth).height(window.innerHeight);
+  });
+
+})();
+</script>
+</body>
+</html>
